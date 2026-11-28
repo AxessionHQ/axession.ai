@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Colour source of truth. Each value is an RGB triplet, so Tailwind can add opacity (see tailwind.config.ts).
+ * Change a colour here and every utility, focus ring and grid line follows. The first twelve match design §4.1 of
+ * technical-specs/54-landing-page-v6. The last three were added for the components that used raw hex.
+ */
+@layer base {
+  :root {
+    /* Night-floor theme (task 13). Names kept from v2's light theme; a rename is a follow-up. "cream" is now the
+       dark page canvas, "sand" the alternate surface, and "paper" the light text used on dark bands. */
+    --rc-cream: 14 10 6;           /* #0e0a06  page canvas */
+    --rc-sand: 23 17 10;           /* #17110a  alternate sections */
+    --rc-rule: 51 38 26;           /* #33261a  hairlines and borders */
+    --rc-ledger: 42 31 20;         /* #2a1f14  grid lines */
+    --rc-gold: 255 162 89;         /* #ffa259  headings and eyebrows (orange, reads on black) */
+    --rc-amber: 255 122 26;        /* #ff7a1a  buttons and accents */
+    --rc-amber-text: 255 154 77;   /* #ff9a4d  small amber text: chips and links */
+    --rc-ink: 243 234 217;         /* #f3ead9  strong text */
+    --rc-body: 205 191 168;        /* #cdbfa8  body text */
+    --rc-muted: 156 139 115;       /* #9c8b73  captions and timestamps */
+    --rc-night: 7 4 2;             /* #070402  deepest bands (contact, operators, footer) */
+    --rc-glow: 240 180 106;        /* #f0b46a  eyebrows on dark bands */
+    --rc-closed: 95 191 116;       /* #5fbf74  closed or recovered status (lightened for dark) */
+    --rc-card: 26 19 12;           /* #1a130c  cards and tiles */
+    --rc-highlight: 36 26 16;      /* #241a10  highlighted table column */
+    --rc-night-line: 58 42 24;     /* #3a2a18  lines on dark bands */
+    --rc-shadow: 0 0 0;            /* #000000  card shadow (on black) */
+    --rc-signal: 63 199 168;       /* #3fc7a8  machine-vision accent: frames, scan lines, chips on art only */
+    --rc-paper: 243 234 217;       /* #f3ead9  light text on dark bands */
+    --rc-band: 38 27 16;           /* #261b10  mid-dark band (For operators), lighter than rc-night */
+
+    /* Light-band palette (task 13): used by sections that switch to a light theme on the dark site. Referenced as
+       rgb(var(--rc-on-light-*)) so new tokens work without a dev-server restart. */
+    --rc-on-light-bg: 251 250 245;      /* #fbfaf5 */
+    --rc-on-light-sand: 246 239 226;    /* #f6efe2 */
+    --rc-on-light-sand-deep: 238 227 206; /* #eee3ce Where we work band */
+    --rc-on-light-card: 255 253 248;    /* #fffdf8 */
+    --rc-on-light-rule: 226 211 184;    /* #e2d3b8 */
+    --rc-on-light-ink: 42 26 12;        /* #2a1a0c headings */
+    --rc-on-light-body: 74 52 24;       /* #4a3418 body */
+    --rc-on-light-muted: 110 80 40;     /* #6e5028 captions */
+    --rc-on-light-accent: 146 64 14;    /* #92400e eyebrows and chips */
+    --rc-on-light-amber: 180 83 9;      /* #b45309 borders */
+    --rc-on-light-closed: 47 107 58;    /* #2f6b3a available */
+
+    /* Layout widths. "page" is the header, footer and hero; "content" is the sections below the hero. */
+    --rc-page-width: 100%;
+    --rc-content-width: 100%;
+
+    /* Side gutter for the header, footer, hero and sections: 24px on phones, growing with the screen up to 64px. */
+    --rc-gutter: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  * {
+    border-color: rgb(var(--rc-rule));
+  }
+
+  body {
+    @apply bg-rc-cream text-rc-body;
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+/* Scroll reveal for the case timeline (V1). Armed only after JavaScript runs (data-reveal="ready"), so the steps are
+   visible without it, and reduced-motion users never get the hidden state. */
+[data-reveal="ready"] li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+[data-reveal="ready"].is-visible li {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="ready"] li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Case Ledger grid texture behind the hero (technical-specs/54 design §4.3, V6). The lines are the rule colour at 35%. */
+.bg-ledger {
+  background-image: linear-gradient(rgb(var(--rc-rule) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--rc-rule) / 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+/* Keyword ticker under the hero (task 13). Runs only when motion is allowed. */
+.rc-marquee {
+  animation: rc-marquee 38s linear infinite;
+}
+@keyframes rc-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-marquee {
+    animation: none;
+  }
+}
+
+/* Card shadow. A plain rule rather than a Tailwind shadow utility, so the colour comes straight from --rc-shadow. */
+.rc-card-shadow {
+  box-shadow: 0 24px 48px -24px rgb(var(--rc-shadow) / 0.6);
+}
+
+/* Visible keyboard focus: amber on cream surfaces, and a lighter ring on the dark bands (.rc-night). */
+:focus-visible {
+  outline: 2px solid rgb(var(--rc-amber));
+  outline-offset: 2px;
+}
+.rc-night :focus-visible {
+  outline-color: rgb(var(--rc-glow));
+}
+
+
+/* Capabilities (task 12 §9): line art draws on and the pipeline rail extends when the section scrolls into view.
+   Armed only after JavaScript runs (data-draw="ready"), so everything shows without it, and reduced-motion users get the final state. */
+.rc-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.rc-rail,
+.rc-rail-v {
+  transition: transform 0.9s ease;
+  transition-delay: calc(var(--i, 0) * 300ms);
+}
+.rc-rail {
+  transform-origin: left center;
+}
+.rc-rail-v {
+  transform-origin: top center;
+}
+[data-draw="ready"] .rc-line {
+  transition: stroke-dashoffset 1.6s ease;
+}
+[data-draw="ready"]:not(.is-drawn) .rc-line {
+  stroke-dashoffset: 1;
+}
+[data-draw="ready"]:not(.is-drawn) .rc-rail {
+  transform: scaleX(0);
+}
+[data-draw="ready"]:not(.is-drawn) .rc-rail-v {
+  transform: scaleY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-rail,
+  .rc-rail-v,
+  [data-draw="ready"] .rc-line {
+    transition: none;
+  }
+}
