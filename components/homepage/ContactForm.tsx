@@ -9,17 +9,15 @@ import { cn } from "@/components/site/cn";
 import { finalCta, simpleContact } from "@/content/home";
 
 /**
- * The contact section's form (design §3.13, §10; narrowed to two request types in task 14 §3, R2 — the Floor
- * Truth Check offer is dropped). One form for a partner enquiry (a site, a robotics/AI team, or a training
- * centre) and a 20-minute call. Payload keys match the v2 Apps Script (google-apps-script/contact-form-v2.gs)
- * exactly; the script's own request-type whitelist already accepts "partner" and "call" unchanged, so dropping
- * "floor_check" here needs no script edit.
+ * The contact section's form. One form for a partner enquiry (a site, a robotics/AI team, or a training
+ * centre) and a 20-minute call; the homepage's short form is sent as "call". Payload keys match the Apps Script
+ * (google-apps-script/contact-form-v2.gs) exactly.
  */
 export type RequestType = "partner" | "call";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const SUPPORT_EMAIL = "support@rancada.com";
+const SUPPORT_EMAIL = "support@axession.com";
 // Five seconds between submissions. The button is also disabled while a request is in flight.
 const COOLDOWN_MS = 5000;
 

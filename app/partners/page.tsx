@@ -1,33 +1,32 @@
 import Image from "next/image";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Container from "@/components/site/Container";
 import Section from "@/components/site/Section";
 import StatusTile from "@/components/site/StatusTile";
 import type { IconName } from "@/components/site/Icon";
 import ContactSection from "@/components/homepage/ContactSection";
-import { hero, blocks, licensing, consent } from "@/content/partners";
+import { hero, blocks, licensing, consent, faqQuestions } from "@/content/partners";
+import Faq from "@/components/homepage/Faq";
+import JsonLd from "@/components/seo/JsonLd";
+import { faqFor, partnersGraph } from "@/lib/schema";
 import CapabilityExtras from "@/components/visuals/CapabilityExtras";
 
 /**
- * /partners: robotics and AI teams (design §2, task 07; aligned to the four capabilities, task 14). Status chips
+ * /partners: robotics and AI teams, built on the four homepage capabilities. Status chips
  * keep the same claims discipline as the homepage: nothing here is promised as available today beyond "pilot".
  */
-export const metadata: Metadata = {
-  title: "Partner with Rancada: Real-World Data, Simulation, Training and Supervision",
+export const metadata: Metadata = pageMetadata({
+  path: "/partners",
+  title: "Real-World Robot Data, Training and Supervision for Robotics Teams | Axession",
+  socialTitle: hero.headline,
   description: hero.underline,
-  alternates: { canonical: "/partners" },
-  openGraph: {
-    title: hero.headline,
-    description: hero.underline,
-    type: "website",
-    url: "https://rancada.com/partners",
-    siteName: "Rancada",
-  },
-};
+});
 
 export default function PartnersPage() {
   return (
     <>
+      <JsonLd data={partnersGraph({ description: hero.underline, faqQuestions })} />
       <section className="bg-rc-night rc-night pb-16 pt-44 md:pb-24">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
@@ -49,10 +48,6 @@ export default function PartnersPage() {
                 sizes="(min-width: 1024px) 45vw, 90vw"
                 className="h-auto w-full"
               />
-              <figcaption className="mt-3 text-xs text-rc-paper/60">
-                <strong className="font-medium text-rc-paper/80">Illustration.</strong> A remote operator supervising a
-                warehouse robot from a control station, the service we plan to offer partners.
-              </figcaption>
             </figure>
           </div>
         </Container>
@@ -72,6 +67,8 @@ export default function PartnersPage() {
       <Section id="licensing" tone="sand" heading={licensing.heading} lead={licensing.body} />
 
       <Section id="consent" tone="cream" heading={consent.heading} lead={consent.body} />
+
+      <Faq items={faqFor(faqQuestions)} />
 
       <ContactSection defaultType="partner" />
     </>

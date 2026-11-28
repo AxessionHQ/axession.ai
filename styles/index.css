@@ -4,12 +4,11 @@
 
 /*
  * Colour source of truth. Each value is an RGB triplet, so Tailwind can add opacity (see tailwind.config.ts).
- * Change a colour here and every utility, focus ring and grid line follows. The first twelve match design §4.1 of
- * technical-specs/54-landing-page-v6. The last three were added for the components that used raw hex.
+ * Change a colour here and every utility, focus ring and grid line follows.
  */
 @layer base {
   :root {
-    /* Night-floor theme (task 13). Names kept from v2's light theme; a rename is a follow-up. "cream" is now the
+    /* Night-floor theme. Names kept from an earlier light theme; a rename is a follow-up. "cream" is now the
        dark page canvas, "sand" the alternate surface, and "paper" the light text used on dark bands. */
     --rc-cream: 14 10 6;           /* #0e0a06  page canvas */
     --rc-sand: 23 17 10;           /* #17110a  alternate sections */
@@ -32,7 +31,7 @@
     --rc-paper: 243 234 217;       /* #f3ead9  light text on dark bands */
     --rc-band: 38 27 16;           /* #261b10  mid-dark band (For operators), lighter than rc-night */
 
-    /* Light-band palette (task 13): used by sections that switch to a light theme on the dark site. Referenced as
+    /* Light-band palette: used by sections that switch to a light theme on the dark site. Referenced as
        rgb(var(--rc-on-light-*)) so new tokens work without a dev-server restart. */
     --rc-on-light-bg: 251 250 245;      /* #fbfaf5 */
     --rc-on-light-sand: 246 239 226;    /* #f6efe2 */
@@ -96,7 +95,7 @@
   }
 }
 
-/* Case Ledger grid texture behind the hero (technical-specs/54 design §4.3, V6). The lines are the rule colour at 35%. */
+/* Grid texture (.bg-ledger). The lines are the rule colour at 35%. */
 .bg-ledger {
   background-image: linear-gradient(rgb(var(--rc-rule) / 0.35) 1px, transparent 1px),
     linear-gradient(90deg, rgb(var(--rc-rule) / 0.35) 1px, transparent 1px);
@@ -104,7 +103,7 @@
   background-position: -1px -1px;
 }
 
-/* Keyword ticker under the hero (task 13). Runs only when motion is allowed. */
+/* Keyword ticker under the hero. Runs only when motion is allowed. */
 .rc-marquee {
   animation: rc-marquee 38s linear infinite;
 }
@@ -133,7 +132,7 @@
 }
 
 
-/* Capabilities (task 12 §9): line art draws on and the pipeline rail extends when the section scrolls into view.
+/* Capabilities: line art draws on and the pipeline rail extends when the section scrolls into view.
    Armed only after JavaScript runs (data-draw="ready"), so everything shows without it, and reduced-motion users get the final state. */
 .rc-line {
   stroke-dasharray: 1;

@@ -3,7 +3,7 @@ import Section from "@/components/site/Section";
 import { faq } from "@/content/home";
 
 /**
- * Design §3.12: all 8 questions on the homepage. The same array feeds the FAQPage structured data (lib/schema.ts),
+ * The FAQ list (content/home.ts `faq`). The same array feeds the FAQPage structured data (lib/schema.ts),
  * so the page and the markup carry identical text. `items` lets a sub-page show a subset (e.g. /warehouses).
  */
 export default function Faq({ items = faq }: { items?: typeof faq }) {

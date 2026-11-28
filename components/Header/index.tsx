@@ -74,9 +74,9 @@ const Header = () => {
       }`}
     >
       <div className="mx-auto flex max-w-page items-center justify-between gap-6 px-gutter">
-        {/* Logo: the amber mark (public/images/logo/logo-amber.svg) with RANCADA set in Inter, all capitals, with wide
+        {/* Logo: the amber mark (public/images/logo/logo-amber.svg) with AXESSSION set in Inter, all capitals, with wide
             letter-spacing, in white to match the previous wordmark. The link carries the label. */}
-        <Link href="/" aria-label="Rancada home" className="flex items-center gap-3 py-5">
+        <Link href="/" aria-label="Axession home" className="flex items-center gap-3 py-5">
           <Image src="/images/logo/logo-amber.svg" alt="" width={26} height={26} priority />
           <span aria-hidden="true" className="font-sans text-lg font-medium uppercase leading-none tracking-[0.3em] text-white">
             Axession

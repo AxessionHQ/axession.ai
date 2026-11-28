@@ -3,8 +3,8 @@ import Container from "@/components/site/Container";
 import { why } from "@/content/home";
 
 /**
- * "Why Rancada" (task 12; light band in task 13). Four differentiators, each with a spot illustration
- * (task 12 §8, public/images/why/). The art is flat, so it sits in engineering-style "figure plates"
+ * "Why Axession" (a light band). Four differentiators, each with a spot illustration
+ * (public/images/why/). The art is flat, so it sits in engineering-style "figure plates"
  * (dot grid, crop marks, mono figure labels, hairline cells) to match the technical tone of the rest of the site.
  */
 function CropMarks() {

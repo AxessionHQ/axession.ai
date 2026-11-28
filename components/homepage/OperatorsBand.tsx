@@ -2,7 +2,7 @@ import Link from "next/link";
 import Container from "@/components/site/Container";
 import { operators } from "@/content/home";
 
-/** Partner with us (task 14 §3.6): hotels, warehouses and training centres, not only "warehouse or plant". */
+/** Partner with us: hotels, warehouses and training centres. */
 export default function OperatorsBand() {
   return (
     <section id="operators" aria-labelledby="operators-heading" className="rc-night relative isolate scroll-mt-24 overflow-hidden bg-[rgb(var(--rc-band))] py-20 md:py-28">

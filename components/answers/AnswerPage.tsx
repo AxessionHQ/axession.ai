@@ -17,7 +17,7 @@ export default function AnswerPage({ page }: { page: Page }) {
   const breadcrumb = {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Rancada", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 1, name: "Axession", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: page.title, item: pageUrl },
     ],
   };
@@ -47,7 +47,7 @@ export default function AnswerPage({ page }: { page: Page }) {
               <ol className="flex flex-wrap gap-2">
                 <li>
                   <Link href="/" className="underline underline-offset-4 hover:text-rc-gold">
-                    Rancada
+                    Axession
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>

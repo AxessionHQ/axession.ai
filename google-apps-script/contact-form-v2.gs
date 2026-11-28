@@ -1,22 +1,22 @@
 /**
- * Contact form backend for rancada.com/v2 (technical-specs/59-landing-page-v2 task 06). A new file: v1's
- * contact-form.gs and its "Contact Form" tab are untouched, so v1 keeps working against its own script.
+ * Contact form backend for the Axession site.
  *
- * Receives submissions from the homepage contact section (components/homepage/ContactForm.tsx), checks the
+ * Receives submissions from the contact section (components/homepage/ContactForm.tsx), checks the
  * reCAPTCHA token, appends a row to the "Contacts v2" tab and emails a notification.
  *
- * Request types: floor_check (the free Floor Truth Check, the default), partner and call.
+ * Request types: partner and call (the homepage's short form sends call). floor_check is a retired type that the
+ * script still accepts, and still uses as the fallback, so older deployments keep working.
  *
- * SETUP INSTRUCTIONS: see docs/GOOGLE_SHEETS_SETUP.md, "v2 script" section.
+ * SETUP INSTRUCTIONS: see docs/GOOGLE_SHEETS_SETUP.md.
  * 1. In the same (or a new) Google Sheet, go to Extensions > Apps Script
  * 2. Add this file as a new script file
  * 3. Update CONTACT_SHEET_NAME, CONTACT_EMAIL and RECAPTCHA_SECRET_KEY below
  * 4. Deploy as a new web app (Deploy > New deployment > Web app; Execute as "Me"; Who has access "Anyone")
- * 5. Copy the Web App URL into v2's .env.local as NEXT_PUBLIC_CONTACT_FORM_URL
+ * 5. Copy the Web App URL into .env.local as NEXT_PUBLIC_CONTACT_FORM_URL
  */
 
 // Configuration
-const CONTACT_SHEET_NAME = 'Contacts v2'; // A new tab; does not touch v1's "Contact Form" tab
+const CONTACT_SHEET_NAME = 'Contacts v2'; // Created with its header row on the first submission
 const TIMEZONE = 'Asia/Manila';
 const CONTACT_EMAIL = 'your-email@gmail.com'; // Change this to your Gmail address
 const ENABLE_CONTACT_NOTIFICATIONS = true; // Set to false to disable email notifications
@@ -137,7 +137,7 @@ function doPost(e) {
 
     validateSubmission(data);
 
-    // Request types: 'floor_check' (the default), 'partner' and 'call'. Anything else is treated as floor_check.
+    // Request types: 'partner' and 'call' (plus the retired 'floor_check'). Anything else is treated as floor_check.
     if (['floor_check', 'partner', 'call'].indexOf(data.request_type) === -1) data.request_type = 'floor_check';
 
     // Get the active spreadsheet and sheet
@@ -235,7 +235,7 @@ function escapeHtml(value) {
 }
 
 /**
- * Send email notification for a floor_check, partner or call request
+ * Send email notification for a partner or call request (or the retired floor_check)
  */
 function sendContactNotification(data, timestamp) {
   const KINDS = {
@@ -276,7 +276,7 @@ function sendContactNotification(data, timestamp) {
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background-color: #2b1804; color: #fbfaf5; padding: 20px; text-align: center;">
-        <h1 style="margin: 0; font-size: 24px; font-weight: 300;">Rancada</h1>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 300;">Axession</h1>
         <p style="margin: 10px 0 0 0; font-size: 14px; color: #f0b46a;">${escapeHtml(subject)}</p>
       </div>
 
@@ -303,13 +303,13 @@ function sendContactNotification(data, timestamp) {
 
         <div style="margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-radius: 4px;">
           <p style="margin: 0; font-size: 14px; color: #666666;">
-            <strong>Quick reply:</strong> <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent('Re: Your Rancada request')}" style="color: #000000;">Reply to ${escapeHtml(data.name)}</a>
+            <strong>Quick reply:</strong> <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent('Re: Your Axession request')}" style="color: #000000;">Reply to ${escapeHtml(data.name)}</a>
           </p>
         </div>
       </div>
 
       <div style="background-color: #2b1804; color: #d9c7a6; padding: 20px; text-align: center; font-size: 12px;">
-        <p style="margin: 0;">This is an automated notification from the Rancada website (v2).</p>
+        <p style="margin: 0;">This is an automated notification from the Axession website (v2).</p>
       </div>
     </div>
   `;
@@ -329,7 +329,7 @@ function sendContactNotification(data, timestamp) {
     'View in Google Sheets: ' + sheetUrl,
     'Reply to: ' + data.email,
     '',
-    'This is an automated notification from the Rancada website (v2).',
+    'This is an automated notification from the Axession website (v2).',
   ].join('\n');
 
   MailApp.sendEmail({

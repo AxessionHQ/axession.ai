@@ -22,7 +22,7 @@ function readTypeFromUrl(fallback: RequestType): RequestType {
   const search = new URLSearchParams(window.location.search).get("type");
   if (search && (TYPES as string[]).includes(search)) return search as RequestType;
 
-  // The hash can carry its own "?type=" (e.g. "#contact?type=floor_check") or a "-<type>" suffix
+  // The hash can carry its own "?type=" (e.g. "#contact?type=call") or a "-<type>" suffix
   // (e.g. "#contact-partner"), since a URL fragment can't hold a second, standard query string.
   const hash = window.location.hash.replace(/^#/, "");
   if (hash.startsWith("contact?")) {
@@ -37,7 +37,7 @@ function readTypeFromUrl(fallback: RequestType): RequestType {
 }
 
 /**
- * The contact section (#contact, design §3.13). One form for two requests: a partner enquiry (the default: a
+ * The contact section (#contact). One form for two requests: a partner enquiry (the default: a
  * site, a robotics/AI team, or a training centre) and a 20-minute call. The copy on the left follows the option
  * picked in the form. `defaultType` lets a sub-page (e.g. /partners, /warehouses, /hospitality) preselect its own
  * type when the URL carries none.
@@ -47,7 +47,7 @@ export default function ContactSection({
   simple = false,
 }: {
   defaultType?: RequestType;
-  /** Homepage: one short form with "I'm a…" instead of the three request types (task 11). */
+  /** Homepage: one short form with "I'm a…" instead of the request types. */
   simple?: boolean;
 }) {
   const [requestType, setRequestType] = useState<RequestType>(defaultType);
@@ -67,7 +67,7 @@ export default function ContactSection({
       // Same-page links ("#contact?as=operator") change only the hash, so listen for it too.
       window.addEventListener("hashchange", applyAudience);
     }
-    // A compound hash like "#contact?type=floor_check" has no matching element id, so the browser won't jump to it
+    // A compound hash like "#contact?type=call" has no matching element id, so the browser won't jump to it
     // on its own; scroll there ourselves whenever the hash points at this section.
     if (window.location.hash.replace(/^#/, "").startsWith("contact")) {
       document.getElementById("contact")?.scrollIntoView({ block: "start" });

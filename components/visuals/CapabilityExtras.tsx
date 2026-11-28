@@ -1,7 +1,7 @@
 import { cn } from "@/components/site/cn";
 
 /**
- * "Also available" list (task 12 §9.3): smaller items under a capability, each tagged "Exploring" so the page never
+ * "Also available" list: smaller items under a capability, each tagged "Exploring" so the page never
  * claims a service we haven't run yet. Used on the homepage Capabilities cards and on /partners.
  */
 export default function CapabilityExtras({ items, className }: { items: string[]; className?: string }) {

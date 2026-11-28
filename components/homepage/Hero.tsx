@@ -10,7 +10,7 @@ export default function Hero() {
       id="top"
       className="relative isolate flex h-screen supports-[height:100svh]:h-[100svh] items-center overflow-hidden pb-16 pt-28 md:pb-20 md:pt-32"
     >
-      {/* Background loop (task 13, D3): muted, looping, decorative. Reduced-motion users get the still poster instead. */}
+      {/* Background loop: muted, looping, decorative. Reduced-motion users get the still poster instead. */}
       <video
         aria-hidden="true"
         tabIndex={-1}

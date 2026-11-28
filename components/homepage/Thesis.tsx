@@ -3,8 +3,8 @@ import Container from "@/components/site/Container";
 import { thesis } from "@/content/home";
 
 /**
- * Thesis (task 12, replaces Vision): the problem in one heading and one paragraph. The illustrative warehouse photo is
- * the section background (task 13). A dark gradient sits behind the text so it stays readable, with a light amber wash
+ * Thesis: the problem in one heading and one paragraph. The illustrative warehouse photo is
+ * the section background. A dark gradient sits behind the text so it stays readable, with a light amber wash
  * over the image.
  */
 export default function Thesis() {

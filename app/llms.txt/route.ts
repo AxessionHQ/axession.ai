@@ -1,29 +1,50 @@
-import { horizons, STATUS_LABEL } from "@/content/home";
-import { CANONICAL_DEFINITION, LAST_UPDATED, SHORT_DEFINITION, SITE_URL } from "@/content/site";
+import { faq, horizons, pillars, sectors } from "@/content/home";
+import { licensing } from "@/content/partners";
+import { COMPANY_STATEMENT, CANONICAL_DEFINITION, LAST_UPDATED, SHORT_DEFINITION, SITE_URL } from "@/content/site";
 
-// /llms.txt, built from the same definitions the page uses, so the two can't drift (design §7).
+// /llms.txt (llmstxt.org format): a plain-text brief for answer engines and AI assistants, built from the same
+// arrays the pages render, so it can't drift from the site. Keep it factual: statuses stay honest, no prices.
 export const dynamic = "force-static";
 
 export function GET() {
   const lines = [
-    "# Rancada",
+    "# Axession",
     "",
     `> ${SHORT_DEFINITION}`,
     "",
     CANONICAL_DEFINITION,
     "",
+    `Mission: ${COMPANY_STATEMENT}`,
+    `Vision: ${horizons.heading}`,
     `Last updated: ${LAST_UPDATED}`,
     "",
-    "## Now, next, future",
-    ...horizons.tiles.map((tile) => `- ${tile.label}: ${tile.title} (${STATUS_LABEL[tile.status]}): ${tile.line}`),
+    "## What Axession does",
+    ...pillars.items.map((item) => `- ${item.title} (status: ${item.statusLabel}): ${item.line}`),
     "",
+    "## Where Axession works",
+    ...sectors.spotlight.map((s) => `- [${s.title}](${SITE_URL}${s.href}): ${s.line} Examples: ${s.examples.split(" · ").join(", ")}.`),
+    `- Other use cases Axession is open to (no work claimed yet): ${sectors.otherUseCases.join(", ")}.`,
+    "",
+    "## Who it is for",
+    "- Robotics and AI teams that need real-world data, simulation-ready scans, teleoperated demonstrations, test runs or remote supervision.",
+    "- Hotels, warehouses, plants and training centres that partner as capture sites and share in the data revenue.",
+    "- Skilled workers and operators, who opt in and are paid for the work they teach.",
+    "",
+    "## Consent and licensing",
+    "- No capture without a signed site agreement and the written opt-in of every worker; taking part is voluntary.",
+    "- Faces and trade secrets are masked; every clip has a chain-of-custody record; Axession follows the Philippine Data Privacy Act.",
+    `- ${licensing.body}`,
+    "- Prices are not published.",
+    "",
+    "## FAQ",
+    ...faq.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
     "## Pages",
-    `- [Home](${SITE_URL}/): we teach machines real work`,
-    `- [Warehouses & logistics](${SITE_URL}/warehouses): picking, packing, loading and cold rooms`,
-    `- [Hospitality](${SITE_URL}/hospitality): rooms, laundry and food service`,
-    `- [Partners](${SITE_URL}/partners): capture, simulation, training and supervision for robotics and AI teams`,
-    `- [Terms](${SITE_URL}/terms)`,
-    `- [Privacy](${SITE_URL}/privacy)`,
+    `- [Home](${SITE_URL}/): We teach machines real work`,
+    `- [Warehouses & logistics](${SITE_URL}/warehouses): partner sites and robotics teams in warehouse and logistics work`,
+    `- [Hospitality](${SITE_URL}/hospitality): partner sites and robotics teams in hospitality work`,
+    `- [For robotics and AI teams](${SITE_URL}/partners): capabilities, licensing, consent`,
+    `- [Privacy Policy](${SITE_URL}/privacy)`,
+    `- [Terms of Use](${SITE_URL}/terms)`,
     "",
     "## Contact",
     `- [Talk to us](${SITE_URL}/#contact)`,

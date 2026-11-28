@@ -4,8 +4,8 @@ import TrackedLink from "./TrackedLink";
 import { TAGLINE, LINKEDIN_URL } from "@/content/site";
 
 /**
- * Footer (technical-specs/59-landing-page-v2 task 03, design §4). Night tone. One link list: the two audience
- * sub-pages, the legal pages and LinkedIn. Server-rendered; the one client piece is the LinkedIn link, which sends
+ * Footer. Night tone. One link list: the sector and partner
+ * pages, the legal pages and LinkedIn. Server-rendered; the one client piece is the LinkedIn link, which sends
  * its analytics event (TrackedLink).
  */
 const links = [
@@ -24,9 +24,9 @@ const Footer = () => {
       <div className="mx-auto max-w-page px-gutter">
         <div className="mb-14 flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>
-            <Link href="/" aria-label="Rancada home" className="inline-flex">
-              {/* Logo with white text: public/images/logo/RANCADA-header-white.svg */}
-              <Image src="/images/logo/RANCADA-header-white.svg" alt="" width={150} height={26} />
+            <Link href="/" aria-label="Axession home" className="inline-flex">
+              {/* Wordmark: amber mark + AXESSION in white (Inter Medium, outlined), matching the header lockup. */}
+              <Image src="/images/logo/AXESSION-header-white.svg" alt="" width={168} height={26} />
             </Link>
             {/* A separate, visible span: an aria-label on the link above can't also contain this text without
                 repeating it, which would fail the "label in name" rule for assistive tech. */}
@@ -52,7 +52,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-white/15 pt-8">
-          <p className="text-sm text-rc-paper/60">© {new Date().getFullYear()} Rancada, Inc.</p>
+          <p className="text-sm text-rc-paper/60">© {new Date().getFullYear()} Axession, Inc.</p>
         </div>
       </div>
     </footer>

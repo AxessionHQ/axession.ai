@@ -1,167 +1,165 @@
-# Rancada website (rancada.com/v2): working notes
+# Axession website: working notes
 
 ## Context
 
-This is the build described in `../technical-specs/59-landing-page-v2/` (spec 59), under the Plant Desk decision
-(`ceo/03-decisions/2026-11-19-plant-desk-entry.md`) and the v3 umbrella + wedge narrative
-(`ceo/13-strategy/vision/2026-11-19-narrative-and-pitch.md`, §"v3"). Read spec 59's `specs/00-design.md` before
-changing copy or structure; it is the copy deck and the rulebook, not this file.
+The marketing site for Axession: **"We teach machines real work."** Positioning, audiences and copy rules are in
+[`BUSINESS-CONTEXT.md`](BUSINESS-CONTEXT.md). Read it before changing any copy or page structure.
 
-**`rancada.com/v1/` is a separate, untouched copy.** It stays live until this site passes QA and the Founder switches
-the domain (spec 59, task 08). Do not reach into `v1/` from here.
+This folder is self-contained. Everything the site needs is in it; don't reach outside it for copy, assets or rules.
 
-Positioning in one line (**umbrella + wedge**): the homepage hero states the umbrella — the work behind making and
-moving goods, automated: warehouse and plant operations, freight follow-up, real-world data capture, robotics. The
-sub-headline and primary CTA state the wedge — what a PH plant or warehouse manager can buy today: the free Floor
-Truth Check, then Loading Proof & Recovery and Inventory Truth. **The hero changes only through a decision;** GTM
-experiments get their own sub-pages (`/warehouses`, `/partners`), never the homepage.
+Positioning in one line (**broad promise, specific proof**): the hero and the four capabilities (Capture, Simulate,
+Train, Supervise) are sector-neutral. The two spotlight sectors (hospitality, warehouse & logistics) appear lower on
+the homepage and on their own pages, next to an open "other use cases" row. The homepage form asks "What should your
+robots learn?" so any team can get in touch.
 
-ICP: mid-size PH manufacturers and warehouses (50–500 staff, CALABARZON + Metro Manila), plus robotics/AI teams and
-data buyers reached through `/partners`. Not brokers, carriers, consumers, or a BPO/staffing page.
+## Decisions that shape the code
 
-## Deviation from doc 40/44 (stated openly)
-
-Doc 40 v6.1 and doc 44 v6 still describe the old US "freight exception resolution" story. The Plant Desk decision
-defers the doc 40 revision until the 2027-01-08 gate (spec 59 README). This site runs ahead of doc 40/44 until then.
-Doc 44 v7 is drafted from spec 59's copy deck (task 09, draft: `ceo/13-strategy/go-to-market-marketing-sales/2026-11-20-doc44-v7-draft.md`) and needs Founder approval before it replaces doc 44 v6.
-
-## Decisions that shape the code (2026-11-19/20)
-
-- **No prices on the site.** No dollar figures for Rancada's fees, price ranges, or `offers` in structured data.
-  Sourced figures are fine (Kardex inventory survey, Portcalls/BOC yard-use figure), each linked.
-- **The entry offer is the free two-week Floor Truth Check** (look-back or live shadow). Nothing is sent on their
-  behalf; they keep the report.
-- **The contact section takes three request types:** `floor_check` (the default), `partner`, `call`. No external
-  scheduling link.
-- **Robotics and real-world data appear on the homepage,** as status-labelled tiles low on the page (`available`,
-  `pilot`, `partnering`) — a change from v1, where anything unreleased was kept off the public site entirely.
-- **Less text, more visuals.** Each section has a one-line answer; detail is carried by icons, steps, a report
-  preview and a comparison table. The canonical definition stays in FAQ 1, the structured data, llms.txt and the page
-  description, not as a visible paragraph.
-- **Answer pages are off.** `content/answers.ts` is `ANSWER_PAGES: []`, `ANSWER_PAGES_LIVE = false`. The v1 freight
-  answer pages are not carried over.
-- **No certification claims.** No SOC 2 or any third-party audit report claim.
-- **No "AI" in headlines or titles;** disclose it in the body and FAQ (FAQ 5).
-- **Never frame robotics as replacing workers.** Use "take on the physical work", "safer, better work", "with
-  consent" — never "replace your staff".
-- **Claims discipline.** No invented results, logos, client names or testimonials. Sample visuals are labelled
-  "Illustration" or "Sample". Anything not available today carries a status chip; no dates promised.
+- **No prices on the site.** No fees, price ranges, or `offers` in structured data.
+- **Every capability carries an honest status chip** (`Pilot with partners`, `Partnering`, `Exploring`). Nothing
+  unreleased gets a date. `STATUS_LABEL` in `content/home.ts` holds the default labels; cards may override the text.
+- **Contact is the only call to action.** The homepage uses the short "I'm a…" form (`simpleContact`), sent as a
+  `call` request with the audience prefixed to the message. Sector pages and `/partners` use the two-option form:
+  `partner` (the default there) or `call`. No external scheduling link.
+- **Less text, more visuals.** Each section has a one-line answer; detail is carried by icons, figures and cards. The
+  canonical definition lives in FAQ 1, the structured data, llms.txt and the page description, not as a visible
+  paragraph on the homepage.
+- **Answer pages are off.** `content/answers.ts` has `answerPages: []` and `ANSWER_PAGES_LIVE = false`.
+- **No certification claims** (no SOC 2 or any audit report), and no "certified" or training-authority names until a
+  partnership is signed.
+- **No "AI" in `<h1>`, `<h2>` or `<title>`;** the AI disclosure (`AI_DISCLOSURE`) sits in the body and FAQ.
+- **Never frame robots as replacing workers.** Use "take on the physical work", "safer, better work", "with consent".
+- **Claims discipline.** No invented results, numbers of sites/people/clients, logos, client names or testimonials.
+  Sample visuals are labelled "Illustration" or "Sample".
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| Homepage copy (every section, FAQ, pricing without figures) | `content/home.ts` |
-| Site-wide definitions, company statement, `SITE_URL`, `LAST_UPDATED` | `content/site.ts` |
-| `/warehouses` and `/partners` copy | `content/warehouses.ts`, `content/partners.ts` |
-| Supporting answer pages (off; kept for the type, not published) | `content/answers.ts` |
-| Homepage sections | `components/homepage/` (server components, one per section) |
-| Contact form (client) and its reCAPTCHA gate | `components/homepage/ContactSection.tsx`, `ContactForm.tsx`, `RecaptchaGate.tsx` |
-| Product visuals (load case card, Floor Truth report, status tile, capture loop) | `components/visuals/`, `components/site/StatusTile.tsx` |
-| Shared primitives (Section, Container, Button, Card, DataTable, StatTile, FaqItem) | `components/site/` |
-| Header, footer | `components/Header/`, `components/Footer/` (footer link is `TrackedLink`, the only client part) |
-| Structured data (JSON-LD graph) | `lib/schema.ts`, `components/seo/JsonLd.tsx` |
-| Crawl and share files | `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts`, `app/opengraph-image.tsx`, `app/manifest.ts` |
-| Legal pages | `app/terms/page.tsx`, `app/privacy/page.tsx` (floor-capture sections added, spec 59 §11) |
-| Contact form backend | `google-apps-script/contact-form-v2.gs` (new tab `Contacts v2`; v1's script and tab untouched) |
+| Homepage copy (every section, FAQ, contact copy, status labels) | `content/home.ts` |
+| Site-wide definitions, company statement, tagline, `SITE_URL`, `LAST_UPDATED`, social image | `content/site.ts` |
+| Sector and partner page copy | `content/warehouses.ts`, `content/hospitality.ts`, `content/partners.ts` |
+| Answer pages (off; type and helpers kept) | `content/answers.ts` |
+| Homepage sections | `components/homepage/` (one component per section) |
+| Sector page template (hero, examples, FAQ subset, contact) | `components/sectors/SectorPageLayout.tsx` |
+| Contact form and its reCAPTCHA gate | `components/homepage/ContactSection.tsx`, `ContactForm.tsx`, `RecaptchaGate.tsx` |
+| Capability figures and visuals | `components/visuals/` (`CapabilityFigure`, `CapabilityExtras`, `DrawOnView`) |
+| Shared primitives (Section, Container, Button, Card, DataTable, StatusTile, FaqItem, Icon) | `components/site/` |
+| Header (nav in `menuData.tsx`), footer | `components/Header/`, `components/Footer/` |
+| Page metadata (title, description, canonical, Open Graph, X) | `lib/metadata.ts` (`pageMetadata`), called by every page |
+| Social share images (1200×630, generated at build) | `lib/og.tsx`; each route's `opengraph-image.tsx` and `twitter-image.tsx` |
+| Structured data (JSON-LD graph per page type) | `lib/schema.ts`, `components/seo/JsonLd.tsx` |
+| Crawl and share files | `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts`, `app/manifest.ts` |
+| Legal pages (copy, then layout) | `content/legal.ts`, `components/legal/LegalPage.tsx`; routes `app/terms/page.tsx`, `app/privacy/page.tsx` |
+| Redirects for retired pages | `next.config.js` |
+| Contact form backend | `google-apps-script/contact-form-v2.gs` (sheet tab `Contacts v2`; setup in `docs/GOOGLE_SHEETS_SETUP.md`) |
+| Image and video credits | `public/images/CREDITS.md` |
 
-When copy changes, change it in `content/` first. JSON-LD and llms.txt read the same arrays, so they stay in step.
-
-## Design system
-
-Carried over unchanged from v1. **Single source of truth:** colour values live in one place, `styles/index.css`, as
-RGB triplets (`--rc-*` on `:root`). `tailwind.config.ts` only names them (`rgb(var(--rc-gold) / <alpha-value>)`), so
-the `rc` utilities support opacity modifiers such as `text-rc-cream/85`. To change a colour, change it in
-`styles/index.css`. To add one, add a `--rc-*` variable there and a matching name in `tailwind.config.ts`. Components
-use the names only, never raw hex.
-
-Exceptions: the OpenGraph image (`app/opengraph-image.tsx`) and the web manifest (`app/manifest.ts`) can't read CSS
-variables, so they carry literal values. Keep those in step by hand.
-
-The card shadow is a plain rule, `.rc-card-shadow`, in `styles/index.css`.
-
-Layout widths are also in `styles/index.css`: `--rc-page-width` (header, footer, hero) and `--rc-content-width`
-(sections below the hero). Change them there. Stylesheet changes reload in `npm run dev`; `tailwind.config.ts` changes
-do not, and need a server restart.
-
-Tokens (the `rc` names; values are in `styles/index.css`). The table below predates task 13; the values in `styles/index.css` are the truth:
-
-| Token | Hex | Use |
-|---|---|---|
-| `rc-cream` | `#fbfaf5` | Page canvas |
-| `rc-sand` | `#f6efe2` | Alternate sections |
-| `rc-rule` | `#e2d3b8` | Hairlines, card borders |
-| `rc-ledger` | `#efe6d6` | Grid lines (`.bg-ledger`) |
-| `rc-gold` | `#854d0e` | Headings, eyebrows |
-| `rc-amber` | `#b45309` | Buttons, borders, accents. **Not for small text on sand** |
-| `rc-amber-text` | `#92400e` | Small amber text (labels, links on sand, "pilot"/"partnering" status chips) |
-| `rc-ink` | `#3f2a0c` | Strong text |
-| `rc-body` | `#5c3d12` | Body text |
-| `rc-muted` | `#7c5a2b` | Captions, timestamps |
-| `rc-night` | `#2b1804` | Dark bands (`rc-night` class adds the lighter focus ring; the Partners band) |
-| `rc-glow` | `#f0b46a` | Eyebrows on dark bands |
-| `rc-closed` | `#2f6b3a` | "Closed / recovered" and "available" status only |
-| `rc-card` | `#fffdf8` | Cards and tiles |
-| `rc-highlight` | `#fbf1e1` | Highlighted table column |
-| `rc-night-line` | `#5a3a14` | Lines on dark bands |
-
-Fonts: `font-math` (Libertinus Math, the display serif, loaded from a stylesheet link because `next/font` doesn't offer
-it), `font-sans` (Inter, the default body face), `font-mono` (IBM Plex Mono, for case IDs, times, amounts and figures).
-
-Rules:
-- Dark theme only ("night floor", task 13). Token names come from the old light theme and were kept on purpose so no component had to be renamed: `rc-cream` is now the dark page canvas, `rc-sand` the alternate surface, `rc-night` the deepest band, and `rc-paper` (new) the light text on dark bands. Renaming them is a follow-up.
-- Orange (`rc-amber`) is the one accent. Buttons use dark text (`text-rc-night`) on orange, never white.
-- Text contrast must reach 4.5:1. Use `rc-body` or lighter on canvas and sand (task 13: dark theme), and `rc-paper/85` on night.
-- Keep the focus outline. It's global (`:focus-visible`).
-- Motion: step reveal (`RevealSteps`), the keyword ticker (`.rc-marquee`) and the hero spotlight. Each stops for reduced-motion users; the reveal is armed only after JavaScript runs. No scroll-jacking or parallax.
-- Visuals are HTML, not images, and their information is also in the page text.
-- Sections use `scroll-mt-24` (the header is fixed).
-
-## Components
-
-- Icons are inline SVG in `components/site/Icon.tsx` (no icon library). Add a name there to add an icon (v2 adds
-  `box`, `camera`, `robot`, `scan`, `hand`).
-- Default to **server components**. Add `"use client"` only for state, effects or browser events: the header, the
-  contact form, the reCAPTCHA gate, the reveal wrapper, the footer link and the scroll-up helper.
-- `Button` renders a Next `Link` when given `href`, otherwise a `<button>`. It accepts `onClick` for client parents.
-- `DataTable` is a real `<table>` in a scroll box. Give it a `caption` and `highlightColumn` where it helps.
-- `StatusTile` (new, `components/site/StatusTile.tsx`): icon, title, line, status chip from `STATUS_LABEL`. The whole
-  tile is a link when `href` is set.
-- Each homepage section uses `Section`, and its `lead` is the spec 59 copy deck's direct answer, word for word.
+When copy changes, change it in `content/` first. JSON-LD, llms.txt and the share images read the same arrays, so they
+stay in step.
+Sector pages pick their FAQ entries from `content/home.ts`'s `faq` by exact question text, so renaming a question
+means updating each page's `faqQuestions` too.
 
 ## Pages
 
-- `/` is `app/page.tsx`: Hero, Statement, Automate, Problem, HowItWorks, FloorCheck, Services, WorksWith, Partners
-  band, Security, Pricing, Faq, ContactSection (spec 59 §3 order).
-- `/warehouses`: the specific wedge for PH plant and warehouse managers (spec 59 task 07).
-- `/partners`: robotics, AI, data and channel partners (spec 59 task 07).
-- `/[slug]` answer pages are off (`ANSWER_PAGES_LIVE = false`); `dynamicParams` stays off, so any slug 404s.
-- `/terms`, `/privacy`, `/error`, and the 404 page are restyled to the site; `/privacy` carries the floor-capture
-  additions (spec 59 §11).
-- `/desk` (v1's US Role Desk) redirects to `/` (`next.config.js`, decision L4).
+- `/` (`app/page.tsx`): Hero → KeywordBand → Thesis → Pillars ("What we do", `#capabilities`) → Why → Sectors
+  ("Where we work", `#sectors`) → OperatorsBand ("Partner with us", `#operators`) → ContactSection (short form,
+  `#contact`). `Horizons.tsx` (the Now / Next / Future vision band) and `Faq.tsx` exist but aren't on the homepage.
+- `/warehouses`: Warehouse & logistics sector page (partner sites and robotics teams).
+- `/hospitality`: Hospitality sector page, same template as `/warehouses`.
+- `/partners`: robotics and AI teams: the four capabilities, licensing (no prices) and consent.
+- `/terms`, `/privacy`, `/error` and the 404 page are styled to the site.
+- `/[slug]` answer pages are off; `dynamicParams` stays off, so any slug 404s.
+- Retired paths (`/desk`, `/for-brokers`, `/for-carriers`, `/solution`, `/vision`) redirect permanently.
+
+Nav: What we do · Where we work · Partner with us · Contact (all homepage anchors).
+
+## Design system
+
+**Single source of truth:** colour values live in `styles/index.css`, as RGB triplets (`--rc-*` on `:root`).
+`tailwind.config.ts` only names them (`rgb(var(--rc-gold) / <alpha-value>)`), so the `rc` utilities support opacity
+modifiers such as `text-rc-paper/85`. To change a colour, change it in `styles/index.css`. To add one, add a `--rc-*`
+variable there and a matching name in `tailwind.config.ts`. Components use the names only, never raw hex.
+
+Exceptions: the web manifest (`app/manifest.ts`) and the share images (`lib/og.tsx`) can't read CSS variables, so
+they carry literal values. Keep them in step by hand.
+
+Layout widths and the side gutter are also in `styles/index.css` (`--rc-page-width`, `--rc-content-width`,
+`--rc-gutter`). Stylesheet changes reload in dev; `tailwind.config.ts` changes need a server restart.
+
+**Dark theme ("night floor").** Token names come from an earlier light theme and were kept so no component had to be
+renamed; renaming is a follow-up.
+
+| Token | Hex | Use |
+|---|---|---|
+| `rc-cream` | `#0e0a06` | Page canvas (dark) |
+| `rc-sand` | `#17110a` | Alternate sections |
+| `rc-rule` | `#33261a` | Hairlines and borders |
+| `rc-ledger` | `#2a1f14` | Grid lines |
+| `rc-gold` | `#ffa259` | Headings and eyebrows |
+| `rc-amber` | `#ff7a1a` | Buttons and accents (the one accent) |
+| `rc-amber-text` | `#ff9a4d` | Small amber text: chips and links |
+| `rc-ink` | `#f3ead9` | Strong text |
+| `rc-body` | `#cdbfa8` | Body text |
+| `rc-muted` | `#9c8b73` | Captions and timestamps |
+| `rc-night` | `#070402` | Deepest bands (contact, operators, footer) |
+| `rc-band` | `#261b10` | Mid-dark band |
+| `rc-glow` | `#f0b46a` | Eyebrows on dark bands |
+| `rc-closed` | `#5fbf74` | "Available" status only |
+| `rc-card` | `#1a130c` | Cards and tiles |
+| `rc-highlight` | `#241a10` | Highlighted table column |
+| `rc-night-line` | `#3a2a18` | Lines on dark bands |
+| `rc-signal` | `#3fc7a8` | Machine-vision accent: frames, scan lines, chips on art only |
+| `rc-paper` | `#f3ead9` | Light text on dark bands |
+
+Sections that switch to a light band (for example "Where we work") use the `--rc-on-light-*` variables, referenced as
+`rgb(var(--rc-on-light-*))`.
+
+Fonts: `font-sans` (Inter, the body face), `font-math` (Libertinus Math, the display serif, loaded from a stylesheet
+link because `next/font` doesn't offer it), `font-mono` (IBM Plex Mono, for figures and labels), `font-jost` (Jost,
+opt-in for display headings).
+
+Rules:
+- Orange (`rc-amber`) is the one accent. Buttons use dark text (`text-rc-night`) on orange, never white.
+- Text contrast must reach 4.5:1: `rc-body` or lighter on canvas and sand, `rc-paper/85` on night.
+- Keep the focus outline. It's global (`:focus-visible`).
+- Motion: the keyword ticker (`.rc-marquee`), draw-on figures (`DrawOnView`) and the hero spotlight. Each stops for
+  reduced-motion users and is armed only after JavaScript runs. No scroll-jacking or parallax.
+- Visuals carry no information that isn't also in the page text.
+- Sections use `scroll-mt-24` (the header is fixed).
+- Tap targets are at least 44px.
+
+## Components
+
+- Icons are inline SVG in `components/site/Icon.tsx` (no icon library). Add a name there to add an icon.
+- Default to **server components**. `"use client"` only where state, effects or browser events need it: the header,
+  the contact section and form, the reCAPTCHA gate, `DrawOnView`, the footer link and the scroll helpers.
+- `Button` renders a Next `Link` when given `href`, otherwise a `<button>`.
+- `DataTable` is a real `<table>` in a scroll box. Give it a `caption` and `highlightColumn` where it helps.
+- `StatusTile`: icon, title, line and a status chip. The whole tile is a link when `href` is set.
 
 ## Commands
 
 ```bash
-pnpm install             # install (pnpm-lock.yaml is the kept lockfile; no package-lock.json here)
+pnpm install             # install (pnpm-lock.yaml is the kept lockfile)
 npx tsc --noEmit         # type check (must be 0 errors)
-npx next dev -p 3001     # development (v1 runs on 3000; keep v2 on 3001 so both can run side by side)
+npx next dev -p 3001     # development
 npx next build           # production build; prerenders every page
 npx next start           # serves the production build
 npx next lint
 ```
 
-QA bar for release (spec 59 §12 / task 08): the type check, lint, a production build, Lighthouse mobile 90+ on
-performance/accessibility/best-practices/SEO for `/`, `/warehouses`, `/partners`, and a text search of the built HTML
-for forbidden phrases (`SOC 2`, `Exception Intelligence`, `Shadow Desk`, `3PL`, `detention`, a `$` or `₱` followed by
-a digit outside a labelled sample, `AI` inside `<h1>`/`<h2>`/`<title>`).
+QA bar for release: the type check, lint, a production build, Lighthouse mobile 90+ on performance, accessibility,
+best practices and SEO for `/`, `/warehouses`, `/hospitality` and `/partners`, and a text search of the built HTML
+for phrases that must not appear: `SOC 2`, `certified`, `Floor Truth`, `Plant Desk`, `training ground`, `3PL`,
+`detention`, `replace` (next to workers or staff), `largest`, `cheapest`, a `$` or `₱` followed by a digit outside a
+labelled sample, and `AI` inside `<h1>`, `<h2>` or `<title>`. Measure Lighthouse on a production build; `next dev`
+understates performance.
 
 ## Framework notes
 
-- **Next.js 13.5.6** with the App Router, carried over from v1. Don't upgrade casually; metadata routes behave
-  differently in later versions.
-- `app/manifest.ts` (not `.json`). Next 13.5 can't build a JSON manifest in `app/`.
-- Metadata: the root layout sets the title template `%s | Rancada`. Pages that already include the brand use
+- **Next.js 13.5** with the App Router. Don't upgrade casually; metadata routes behave differently in later versions.
+- `app/manifest.ts` (not `.json`): Next 13.5 can't build a JSON manifest in `app/`.
+- Metadata: the root layout sets the title template `%s | Axession`. Pages whose title already includes the brand use
   `title: { absolute: ... }`.
 - The contact form posts with `mode: "no-cors"`, so the browser can't read the script's reply. Check the sheet after
   each change to the script.
@@ -172,23 +170,41 @@ a digit outside a labelled sample, `AI` inside `<h1>`/`<h2>`/`<title>`).
 | Variable | Used by |
 |---|---|
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA gate on the contact form |
-| `NEXT_PUBLIC_CONTACT_FORM_URL` | v2's own Apps Script endpoint (`contact-form-v2.gs`), separate from v1's |
+| `NEXT_PUBLIC_CONTACT_FORM_URL` | The Apps Script web app for `contact-form-v2.gs` |
 | `NEXT_PUBLIC_GOOGLE_MEAS_ID` | Google Analytics |
 
-The Founder creates `v2/.env.local` from `.env.local.example` and sets these; the AI CEO never handles keys.
+The site owner creates `.env.local` from `.env.local.example` and sets these. Never commit keys.
 
 ## Version control
 
-As of this scaffold (spec 59 task 01), `v2/` is **not yet under git**. `v1/`'s repo (`rancada.com/v1`, branch `main`,
-remote `https://github.com/Rangkada/rangkada.com.git`) is untouched and unaffected. The Founder will decide and set up
-version control for `v2/` separately.
+Git, branch `main`, remote `https://github.com/AxessionHQ/axession.ai`.
 
 ## Open items before launch
 
-1. **Legal copy needs counsel.** `/terms` and `/privacy` carry a placeholder registered address and governing law
-   until PH registration completes (decision L6, T-026). Flagged in code only, not on the page.
-2. **Hosting and cutover (decision L5):** where v2 deploys and how the domain switches from v1 — Founder states this
-   in spec 59 task 08.
-3. **Google Search Console and Bing Webmaster Tools:** submit the sitemap after deploy.
+1. **Legal copy needs counsel.** `/terms` and `/privacy` (in `content/legal.ts`) are written for the current
+   positioning under Philippine law and the Data Privacy Act, but haven't been reviewed by a lawyer. They show
+   `ENTITY_PLACEHOLDER` instead of a registered name and address until the Philippine entity is registered.
+2. **Hosting and domain:** where the site deploys and which domain it serves (`SITE_URL` in `content/site.ts`).
+3. **Search Console and Bing Webmaster Tools:** submit the sitemap after deploy.
 4. **Visual check on real phones.** Desktop Chrome has a 500px minimum window width, so phone-width screenshots from
    a desktop browser aren't reliable.
+
+## Search, social and answer engines
+
+- **Every page** gets its metadata from `pageMetadata()` in `lib/metadata.ts`: an absolute `<title>` that includes
+  the brand, a description, a canonical URL, and Open Graph + X fields. Don't set `openGraph` or `twitter` by hand
+  on a page; a page-level `openGraph` object replaces the layout's.
+- **Share images** are generated per route from the page's own headline. A new page needs its own
+  `opengraph-image.tsx` and `twitter-image.tsx` (copy an existing pair), or it shares without an image.
+- **Structured data:** each page renders one JSON-LD graph from `lib/schema.ts` (`homepageGraph`, `sectorGraph`,
+  `partnersGraph`, `legalGraph`). FAQPage lists only the questions visible on that page; the homepage has no FAQ,
+  so it has no FAQPage. Capabilities appear as `Service` nodes with their status in the description, never with
+  `offers`.
+- **FAQ answers** (`faq` in `content/home.ts`) are written to be quoted on their own: each names Axession and
+  stands without context. Pages pick questions by exact text, so renaming a question means updating every
+  `faqQuestions` list.
+- **`/llms.txt`** is a plain-text brief for AI assistants: definition, mission, capabilities with status, sectors,
+  consent and licensing, the full FAQ and the page list.
+- **`robots.txt`** allows everything, and names the main AI crawlers explicitly.
+- After a deploy, check a share preview with the LinkedIn Post Inspector and the Facebook Sharing Debugger, and
+  validate structured data with Google's Rich Results Test.

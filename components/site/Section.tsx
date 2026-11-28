@@ -3,8 +3,8 @@ import Container from "./Container";
 import { cn } from "./cn";
 
 /**
- * A homepage section: eyebrow, H2, and a lead paragraph that is the section's direct answer (doc 44 §2.1).
- * Tones follow technical-specs/54 design §4.1. `night` adds the `rc-night` class so focus rings stay visible.
+ * A homepage section: eyebrow, H2, and a lead paragraph that is the section's direct answer.
+ * Tones map to the colour tokens in styles/index.css. `night` adds the `rc-night` class so focus rings stay visible.
  */
 type Tone = "cream" | "sand" | "night";
 

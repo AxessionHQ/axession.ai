@@ -4,10 +4,10 @@ import Icon, { type IconName } from "@/components/site/Icon";
 import { sectors } from "@/content/home";
 
 /**
- * Where we work (task 14 §3.4, "open door, narrow spotlight", decided 2026-11-28): two spotlight sector cards
+ * Where we work ("open door, narrow spotlight"): two spotlight sector cards
  * (hospitality, warehouse & logistics), plus an open list of other use cases we're willing to work on but aren't
  * actively marketing yet. The open-form link keeps the door open without claiming work we haven't done.
- * Light theme (2026-11-28), on the same `rc-on-light-*` tokens as Why.tsx, so the two light bands read as one pair
+ * Light theme, on the same `rc-on-light-*` tokens as Why.tsx, so the two light bands read as one pair
  * against the otherwise dark site.
  */
 export default function Sectors() {

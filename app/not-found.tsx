@@ -4,11 +4,11 @@ import Container from "@/components/site/Container";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This page doesn't exist. Go back to the Rancada homepage or request a free 48-hour freight audit.",
+  description: "This page doesn't exist. Go back to the Axession homepage or get in touch.",
   robots: { index: false, follow: true },
 };
 
-// Shown for any URL that doesn't match a page (technical-specs/54 task 07). The header and footer come from the layout.
+// Shown for any URL that doesn't match a page. The header and footer come from the layout.
 export default function NotFound() {
   return (
     <section className="bg-ledger bg-rc-cream pb-24 pt-44 md:pb-32">
@@ -19,15 +19,15 @@ export default function NotFound() {
             This page can&apos;t be found
           </h1>
           <p className="mb-10 text-lg font-light leading-relaxed text-rc-body">
-            The link may be out of date, or the page may have moved. You can start again from the homepage, or request a
-            free 48-hour freight audit.
+            The link may be out of date, or the page may have moved. You can start again from the homepage, or tell us
+            what your robots should learn.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/" size="lg" variant="secondary">
               Back to the homepage
             </Button>
             <Button href="/#contact" size="lg" arrow>
-              Request a free audit
+              Talk to us
             </Button>
           </div>
         </div>

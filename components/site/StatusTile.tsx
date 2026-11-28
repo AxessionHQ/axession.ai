@@ -6,7 +6,7 @@ import { STATUS_LABEL } from "@/content/home";
 import type { Status } from "@/content/home";
 
 /**
- * A tile for "What we automate" (V3, design §3.3, §5): icon, title, line, and a status chip that keeps claims
+ * A capability tile: icon, title, line, and a status chip that keeps claims
  * honest about what's available today versus what's a pilot or a partnership. The whole tile is a link when `href`
  * is given (focus ring stays visible, from the global `:focus-visible` rule).
  */

@@ -4,7 +4,7 @@ import { cn } from "@/components/site/cn";
 import { horizons, STATUS_LABEL, type Status } from "@/content/home";
 
 /**
- * Now / Next / Future (task 11), one section each in the Vision statement's style: a large sentence, the horizon and
+ * Now / Next / Future (not on the homepage today), one section each in the Vision statement's style: a large sentence, the horizon and
  * status as the honesty guardrail, and a visual on alternating sides. Tones alternate sand / cream after Vision.
  */
 const chipTone: Record<Status, string> = {
@@ -13,7 +13,7 @@ const chipTone: Record<Status, string> = {
   partnering: "text-rc-amber-text border-rc-amber",
 };
 
-// Interim visuals until purpose-made art exists (see task 11 "Images"). "Now" uses the real product card, not art.
+// Interim visuals until purpose-made art exists. "Now" uses the real product card, not art.
 const visuals: Record<string, React.ReactNode> = {
   Now: (
     <Image

@@ -1,10 +1,8 @@
 /**
- * Homepage copy, one object per section, in the order rendered. Rewritten for the mission/vision direction
- * (decided 2026-11-28; technical-specs/59-landing-page-v2/tasks/14-mission-and-sectors-revision.md): the hero
+ * Homepage copy, one object per section, in the order rendered (positioning: BUSINESS-CONTEXT.md). The hero
  * states the mission ("We teach machines real work"), the capabilities are generic (capture, simulate, train,
  * supervise, not logistics-only), and "Where we work" names the two spotlight sectors (hospitality, warehouse &
- * logistics) plus an open "other use cases" list. Replaces task 12's "training ground for autonomous logistics"
- * narrative and the earlier Plant Desk / Floor Truth Check offer (dropped, task 14 §2 R2).
+ * logistics) plus an open "other use cases" list.
  *
  * No prices on the site. The homepage contact form is the short "I'm a…" form (simpleContact); sector pages and
  * /partners use the two-option form (partner, call) in finalCta.
@@ -30,8 +28,7 @@ export const hero = {
 };
 
 /**
- * What we do (task 14 §3.3): four capabilities, not three. "Simulate" and "supervise" are new; "train" replaces
- * "test" (On-site robot testing) and folds in the teleoperated-demonstration extra. "extras" are task-12-style
+ * What we do: four capabilities. "extras" are
  * "Also available" lines, tagged "Exploring" by CapabilityExtras so the page never claims unproven work.
  */
 export const pillars = {
@@ -76,7 +73,7 @@ export const pillars = {
   ],
 };
 
-/** Where we work (new, task 14 §3.4): the two spotlight sectors, plus other use cases we're open to. */
+/** Where we work: the two spotlight sectors, plus other use cases we're open to. */
 export const sectors = {
   eyebrow: "Where we work",
   heading: "Starting where skilled hands do the work.",
@@ -102,17 +99,16 @@ export const sectors = {
 };
 
 /**
- * Physical-AI thesis (replaces the task-12 "Robots learn in labs. Work happens on floors." logistics-only framing
- * with a sector-neutral version, task 14 §3.2).
+ * Physical-AI thesis, sector-neutral.
  */
 export const thesis = {
   heading: "Robots learn in labs. Real work happens everywhere else.",
   body: "Most physical-AI data comes from labs and staged tasks. The work robots will have to do, like turning a hotel room, picking a mixed order or loading a truck, happens in busy, real places, done by skilled people. That's where robots still fail.",
 };
 
-/** Why Rancada (task 14 §3.5): "Skilled people" replaces "Same scene, human and robot" (now folded into Train). */
+/** Why Axession: four differentiators. */
 export const why = {
-  eyebrow: "Why Rancada",
+  eyebrow: "Why Axession",
   heading: "Built on real work, done by skilled people.",
   items: [
     {
@@ -138,7 +134,7 @@ export const why = {
   ],
 };
 
-/** Partner with us (task 14 §3.6): sites and training centres, not only "warehouse or plant". */
+/** Partner with us: sites and training centres. */
 export const operators = {
   eyebrow: "Partner with us",
   heading: "Run a hotel, warehouse or training centre?",
@@ -202,7 +198,7 @@ export const simpleContact = {
   } as Record<string, string>,
 };
 
-/** Contact section copy by request type (/partners, /warehouses, /hospitality). Front end and backend in task 06. */
+/** Contact section copy by request type (/partners, /warehouses, /hospitality). */
 export const finalCta = {
   byType: {
     partner: {
@@ -220,33 +216,65 @@ export const finalCta = {
   },
 };
 
+/**
+ * FAQ: one shared list. Sector pages and /partners pick their questions by exact text (`faqQuestions` in each page's
+ * content file), and lib/schema.ts turns the visible subset into FAQPage structured data. Answers are written to be
+ * quoted on their own by search and answer engines, so each one names Axession and stands without context.
+ */
 export const faq: { question: string; answer: string }[] = [
   {
-    question: "What is Rancada?",
+    question: "What is Axession?",
     answer:
-      "Rancada teaches machines real work. It captures real tasks done by skilled people, with consent, and turns them into data, simulation-ready scans, teleoperated demonstrations and remote supervision for robotics and AI teams, starting with hospitality, warehouses and logistics in the Philippines. Its long-term aim is to build automation at home for the industries it serves.",
+      "Axession teaches machines real work. It captures real tasks done by skilled people, with consent, and turns them into data, simulation-ready scans, teleoperated demonstrations and remote supervision for robotics and AI teams, starting with hospitality, warehouses and logistics in the Philippines. Its long-term aim is to build automation at home for the industries it serves.",
   },
   {
-    question: "Do we need new hardware or software?",
+    question: "Who is Axession for?",
     answer:
-      "No, to start. We work with what a site already has (phones, existing CCTV) and your current records. Capture rigs are brought in when a project calls for them.",
+      "Axession works with robotics and AI teams that need real-world data, demonstrations, test runs or remote supervision for their robots. It also partners with hotels, warehouses, plants and training centres whose skilled teams do the work, and who earn a share of the revenue from it.",
   },
   {
-    question: "What about our workers' privacy?",
+    question: "What kind of work does Axession capture?",
     answer:
-      "Workers opt in, faces and trade secrets are masked, and we follow the Philippine Data Privacy Act. The site shares in any data revenue.",
+      "Axession starts with hospitality (bed-making, room turnover, linen folding, table setting) and warehouse and logistics work (mixed-order picking, palletising, truck loading, cold storage). It is open to other use cases, including household and care, maritime, cold chain, food processing, post-harvest agriculture and electronics assembly.",
   },
   {
-    question: "Is it AI?",
+    question: "How is the data captured?",
     answer:
-      "Yes. AI models help read, match and draft the work; people check uncertain results and your team approves what is sent.",
+      "Skilled people wear first-person cameras and hand tracking while they do real tasks in working sites. Axession records the mistakes and recoveries as well as the clean runs, then labels and delivers the data in the format the robotics team asks for.",
   },
   {
-    question: "Do you work outside the Philippines?",
-    answer: "We start in the Philippines. Talk to us about other sites.",
+    question: "What is available today?",
+    answer:
+      "Capture of real work is running in pilots with partners. Simulation-ready scans, teleoperated training and remote supervision are being built with partners and are not yet generally available. Talk to Axession about what you need.",
   },
   {
-    question: "What happens to our data if we stop?",
-    answer: "You can export your data, access is revoked, and it is deleted under the agreement.",
+    question: "Does a site need new hardware or software?",
+    answer:
+      "No. Axession brings the capture equipment a project needs and works around the site's normal operations. Nothing has to be installed in the site's own systems.",
+  },
+  {
+    question: "What about workers' privacy and consent?",
+    answer:
+      "Every worker opts in in writing, and taking part is voluntary. Faces and trade secrets are masked, every clip has a chain-of-custody record, and Axession follows the Philippine Data Privacy Act. Workers are paid for their work, and the site shares in the data revenue.",
+  },
+  {
+    question: "How does a partner site earn?",
+    answer:
+      "A partner site earns a share of the revenue from data captured there, set out in a written site agreement before any capture. Sites also get first access to the robots and automation that come out of the work.",
+  },
+  {
+    question: "How is the data licensed?",
+    answer:
+      "Most Axession data is available on a non-exclusive library licence. Robotics teams that want an edge can commission a time-limited exclusive capture: theirs alone for an agreed period, then back in the library. Every licence limits use to training and running robots and AI systems and forbids re-identifying anyone. Prices are agreed directly, not published.",
+  },
+  {
+    question: "Does Axession use AI?",
+    answer:
+      "Yes. Axession uses AI models to help label, check and organise the data, and people review uncertain results. The work itself is done, and consented to, by real people.",
+  },
+  {
+    question: "Does Axession work outside the Philippines?",
+    answer:
+      "Axession starts in the Philippines and works with robotics and AI teams anywhere. Talk to us about sites in other countries.",
   },
 ];

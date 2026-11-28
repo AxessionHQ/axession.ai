@@ -1,15 +1,13 @@
 /**
- * Copy for /warehouses: the Warehouse & logistics sector page (technical-specs/59-landing-page-v2 task 14 §3, R2).
- * Repurposed from the Plant Desk / Floor Truth Check wedge page (task 07) to a sector page under the new mission:
- * capture, simulate, train and supervise robots on real warehouse and logistics work. The Floor Truth Check offer
- * is dropped (it doesn't fit "we teach machines real work"); the partner-site offer is now the lead.
+ * Copy for /warehouses: the Warehouse & logistics sector page. Capture, simulate, train and supervise robots on
+ * real warehouse and logistics work; the partner-site offer is the lead.
  */
 
 export const hero = {
   eyebrow: "Where we work: warehouses & logistics",
   headline: "Picking, packing, loading and cold rooms — real work, ready to teach machines.",
   underline:
-    "Rancada captures, simulates, trains and supervises robots on the work your floor already does, with consent and a share of the revenue for your site.",
+    "Axession captures, simulates, trains and supervises robots on the work your floor already does, with consent and a share of the revenue for your site.",
 };
 
 export const examples = {
@@ -24,8 +22,9 @@ export const examples = {
 
 /** FAQ subset for this page, matched by question text against content/home.ts's `faq`. */
 export const faqQuestions = [
-  "What is Rancada?",
-  "Do we need new hardware or software?",
-  "What about our workers' privacy?",
-  "Is it AI?",
+  "What is Axession?",
+  "Does a site need new hardware or software?",
+  "What about workers' privacy and consent?",
+  "How does a partner site earn?",
+  "Does Axession use AI?",
 ];

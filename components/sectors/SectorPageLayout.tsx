@@ -2,26 +2,34 @@ import Container from "@/components/site/Container";
 import Card from "@/components/site/Card";
 import Section from "@/components/site/Section";
 import Faq from "@/components/homepage/Faq";
+import JsonLd from "@/components/seo/JsonLd";
+import { faqFor, sectorGraph } from "@/lib/schema";
 import ContactSection from "@/components/homepage/ContactSection";
-import { faq } from "@/content/home";
 
 /**
- * Shared layout for /warehouses and /hospitality (technical-specs/59-landing-page-v2 task 14 §1, §3). Keeps the two
+ * Shared layout for /warehouses and /hospitality. Keeps the two
  * sector pages from drifting apart: hero, example tasks, then the shared partner offer, FAQ and contact form.
  */
 export default function SectorPageLayout({
+  path,
+  pageName,
   hero,
   examples,
   faqQuestions,
 }: {
+  /** Route path, e.g. "/warehouses" (structured data). */
+  path: string;
+  /** Page name for structured data, e.g. the <title> without the brand. */
+  pageName: string;
   hero: { eyebrow: string; headline: string; underline: string };
   examples: { eyebrow: string; heading: string; items: { title: string; body: string }[] };
   faqQuestions: string[];
 }) {
-  const pageFaq = faq.filter((item) => faqQuestions.includes(item.question));
+  const pageFaq = faqFor(faqQuestions);
 
   return (
     <>
+      <JsonLd data={sectorGraph({ path, name: pageName, description: hero.underline, faqQuestions })} />
       <section className="bg-ledger bg-rc-cream pb-16 pt-44 md:pb-24">
         <Container>
           <div className="max-w-[760px]">

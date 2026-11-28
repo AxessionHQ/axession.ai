@@ -7,10 +7,10 @@ import type { FigureKind } from "@/components/visuals/CapabilityFigure";
 import DrawOnView from "@/components/visuals/DrawOnView";
 
 /**
- * What we do (task 12 §9's dark-canvas style, extended to four capabilities in task 14 §3.3: Capture, Simulate,
+ * What we do (dark canvas, four capabilities: Capture, Simulate,
  * Train, Supervise — generic across sectors, not logistics-only). A pipeline rail joins the numbered nodes on
  * large screens; below that the cards stack with a vertical rail. Figures and rail draw on when the section
- * scrolls into view. Status chips, "Also available" extras and card links are removed for now (2026-11-28); the
+ * scrolls into view. Status chips, "Also available" extras and card links are hidden for now; the
  * data (`item.status`, `item.extras`, `item.href`) stays in content/home.ts so they're easy to bring back.
  */
 export default function Pillars() {

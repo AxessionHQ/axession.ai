@@ -5,7 +5,7 @@ import { Inter, IBM_Plex_Mono, Jost } from "next/font/google";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import "../styles/index.css";
 import { Metadata } from "next";
-import { SOCIAL_IMAGE, SHORT_DEFINITION } from "@/content/site";
+import { SHORT_DEFINITION, SITE_NAME, SITE_URL } from "@/content/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,7 +14,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-// Data face for case IDs, times and amounts (technical-specs/54 design §4.2).
+// Data face for figures, labels and IDs.
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ['400', '500'],
@@ -32,23 +32,21 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://rancada.com'),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "Rancada — Warehouse, Plant and Freight Operations, Automated",
-    template: "%s | Rancada"
+    default: "Axession: We teach machines real work",
+    template: `%s | ${SITE_NAME}`,
   },
-  // Plain definition. Pages set their own descriptions.
+  // Plain definition. Pages set their own descriptions (lib/metadata.ts); share images come from opengraph-image.tsx.
   description: SHORT_DEFINITION,
   openGraph: {
     type: "website",
     locale: "en_PH",
-    url: "https://rancada.com",
-    siteName: "Rancada",
-    images: [SOCIAL_IMAGE],
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    images: [SOCIAL_IMAGE.url],
   },
 };
 

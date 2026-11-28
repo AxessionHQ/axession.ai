@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 
 /**
- * Loads the reCAPTCHA script only when the audit form is about to scroll into view (technical-specs/54 task 09).
+ * Loads the reCAPTCHA script only when the contact form is about to scroll into view.
  * Before that, the form renders without the provider, so the script isn't on every page. The form is in view well
  * before anyone can submit it, so the provider is in place before a submission.
  *

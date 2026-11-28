@@ -7,7 +7,7 @@ const nextConfig = {
       { source: "/for-carriers", destination: "/", permanent: true },
       { source: "/solution", destination: "/#how", permanent: true },
       { source: "/vision", destination: "/", permanent: true },
-      // v2: the US Role Desk page is retired (decision L4, technical-specs/59-landing-page-v2).
+      // The US Role Desk page is retired.
       { source: "/desk", destination: "/", permanent: true },
     ];
   },

@@ -2,7 +2,7 @@ import { cn } from "./cn";
 
 /**
  * A real <table> inside a horizontal-scroll box, so it stays readable on phones.
- * `highlightColumn` marks the Rancada column in comparison tables.
+ * `highlightColumn` marks the Axession column in comparison tables.
  */
 export type DataTableProps = {
   caption: string;

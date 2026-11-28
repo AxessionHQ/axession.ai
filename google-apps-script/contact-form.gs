@@ -1,5 +1,5 @@
 /**
- * Contact form backend (technical-specs/54): Shadow Desk requests, invoice audit requests and call requests.
+ * LEGACY, not used by the site (see contact-form-v2.gs). Contact form backend: Shadow Desk requests, invoice audit requests and call requests.
  *
  * Receives submissions from the homepage contact section (components/homepage/AuditRequestForm.tsx), checks the
  * reCAPTCHA token, appends a row to the sheet and emails a notification.
@@ -288,7 +288,7 @@ function sendContactNotification(data, timestamp) {
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background-color: #2b1804; color: #fbfaf5; padding: 20px; text-align: center;">
-        <h1 style="margin: 0; font-size: 24px; font-weight: 300;">Rancada</h1>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 300;">Axession</h1>
         <p style="margin: 10px 0 0 0; font-size: 14px; color: #f0b46a;">${escapeHtml(subject)}</p>
       </div>
 
@@ -315,13 +315,13 @@ function sendContactNotification(data, timestamp) {
 
         <div style="margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-radius: 4px;">
           <p style="margin: 0; font-size: 14px; color: #666666;">
-            <strong>Quick reply:</strong> <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent('Re: Your Rancada request')}" style="color: #000000;">Reply to ${escapeHtml(data.name)}</a>
+            <strong>Quick reply:</strong> <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent('Re: Your Axession request')}" style="color: #000000;">Reply to ${escapeHtml(data.name)}</a>
           </p>
         </div>
       </div>
 
       <div style="background-color: #2b1804; color: #d9c7a6; padding: 20px; text-align: center; font-size: 12px;">
-        <p style="margin: 0;">This is an automated notification from the Rancada website.</p>
+        <p style="margin: 0;">This is an automated notification from the Axession website.</p>
       </div>
     </div>
   `;
@@ -341,7 +341,7 @@ function sendContactNotification(data, timestamp) {
     'View in Google Sheets: ' + sheetUrl,
     'Reply to: ' + data.email,
     '',
-    'This is an automated notification from the Rancada website.',
+    'This is an automated notification from the Axession website.',
   ].join('\n');
 
   MailApp.sendEmail({

@@ -1,7 +1,7 @@
 import { Menu } from "@/types/menu";
 
 /**
- * Header navigation (technical-specs/59-landing-page-v2 task 14 §1, R5). Anchors point at homepage sections. The
+ * Header navigation. Anchors point at homepage sections. The
  * CTA button is rendered separately in Header, not as a menu item.
  */
 const menuData: Menu[] = [

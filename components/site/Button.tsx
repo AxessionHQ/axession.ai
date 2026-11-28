@@ -4,7 +4,7 @@ import { cn } from "./cn";
 
 /**
  * Site button. Renders a Next.js <Link> when `href` is given, otherwise a <button>.
- * Variants and sizes come from technical-specs/54 design §4.4. Min height 44px keeps touch targets usable.
+ * Min height 44px keeps touch targets usable.
  */
 type Variant = "primary" | "secondary" | "onDark";
 type Size = "md" | "lg";

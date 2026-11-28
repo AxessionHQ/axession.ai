@@ -4,11 +4,11 @@ import Container from "@/components/site/Container";
 
 export const metadata: Metadata = {
   title: "Something went wrong",
-  description: "Something went wrong on this page. Go back to the Rancada homepage or request a free freight audit.",
+  description: "Something went wrong on this page. Go back to the Axession homepage or get in touch.",
   robots: { index: false, follow: true },
 };
 
-// The /error route (technical-specs/54 task 07). Restyled to the site; there is no separate error boundary.
+// The /error route. Styled to the site; there is no separate error boundary.
 export default function ErrorPage() {
   return (
     <section className="bg-ledger bg-rc-cream pb-24 pt-44 md:pb-32">
@@ -19,15 +19,15 @@ export default function ErrorPage() {
             Something went wrong
           </h1>
           <p className="mb-10 text-lg font-light leading-relaxed text-rc-body">
-            This page didn&apos;t load as expected. Try again from the homepage. If the problem continues, request a free
-            audit and we&apos;ll reply within one business day.
+            This page didn&apos;t load as expected. Try again from the homepage. If the problem continues, get in touch and
+            we&apos;ll reply within one business day.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/" size="lg" variant="secondary">
               Back to the homepage
             </Button>
             <Button href="/#contact" size="lg" arrow>
-              Request a free audit
+              Talk to us
             </Button>
           </div>
         </div>

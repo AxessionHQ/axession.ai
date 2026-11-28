@@ -1,7 +1,7 @@
 import { cn } from "@/components/site/cn";
 
 /**
- * Capabilities figures (task 12 §9.4, extended to four in task 14 §4): one line drawing per capability — Capture,
+ * Capabilities figures: one line drawing per capability — Capture,
  * Simulate, Train, Supervise. Amber marks what we do; sand lines are the scene. Strokes draw on via `.rc-line`
  * (see DrawOnView). Decorative. "test" is kept as an alias for "train" so any stale reference still renders.
  */

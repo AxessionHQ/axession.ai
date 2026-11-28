@@ -1,93 +1,113 @@
-# Rancada: business context (summary, v2 site)
+# Axession: business context
 
-**The source of truth is still `../business-plan/40-business-plan-v6.md` (v6.1, 2026-11-12) and doc 44 v6** — but
-both describe the superseded US "freight exception resolution" plan. The business direction has moved on; doc 40/44
-have not been revised yet. **This file, and this site, run ahead of doc 40/44 until the 2027-01-08 gate**
-(`ceo/03-decisions/2026-11-19-plant-desk-entry.md`). If this file disagrees with doc 40/44 on *positioning*, this file
-and spec 59 (`../technical-specs/59-landing-page-v2/`) describe what the site actually says; doc 40/44 describe what
-is still formally approved. Doc 44 v7 (drafted from spec 59's copy deck, task 09:
-`ceo/13-strategy/go-to-market-marketing-sales/2026-11-20-doc44-v7-draft.md`) will replace doc 44 v6 once the
-Founder approves it.
+What the company is, who the site speaks to, and the rules for every line of copy. This file is the positioning
+reference for the site; when it and the copy in `content/` disagree, fix whichever is wrong and keep them in step.
 
-## What Rancada does (as of this site)
+## Vision, mission, purpose
 
-Rancada automates the work behind making and moving goods, starting with the proof, counts and follow-up that keep
-factories and warehouses running. It captures what happens on the floor with photos, existing CCTV and documents,
-checks it against the paperwork, and runs the claims and follow-up, with the client's team approving every action.
+- **Vision:** Emerging nations, building the automated world.
+- **Mission:** We teach machines real work, then build the automation our industries run on.
+- **Purpose:** people should spend their lives on work worthy of them, and developing countries should build that
+  future, not just buy it.
 
-Public category: **warehouse, plant and freight operations, automated.** Headlines avoid "AI" (the body and FAQ say
-it plainly, FAQ 5). The site does not position Rancada as an outsourcing/BPO company.
+Short public line (hero, footer, llms.txt): **"We teach machines real work."**
 
-**Umbrella + wedge (Founder request, 2026-11-20):** the homepage states the umbrella (office, freight, floor, data,
-robotics — all of "the work behind making and moving goods, automated") and routes each audience to a specific wedge:
-`/warehouses` for plant and warehouse managers, `/partners` for robotics/AI/data teams. The hero changes only through
-a decision; GTM experiments live on sub-pages, not the homepage.
+The canonical one-paragraph definition lives in `content/site.ts` (`CANONICAL_DEFINITION`) and is reused verbatim in
+FAQ 1, the structured data, llms.txt and the page description. Change it there only.
 
-## Who it is for
+## What Axession does
 
-- **Core ICP:** mid-size PH manufacturers and warehouses (50–500 staff), concentrated in CALABARZON and Metro Manila.
-  The buyer is the plant/warehouse manager or operations lead. Not brokers, carriers or consumers.
-- **Robotics and AI teams, data buyers, CCTV installers, brokers/forwarders:** reached through `/partners`, not the
-  core ICP for revenue today, but the route to the data/robotics option in the plan.
-- The old US 3PL / battery-EV / hazmat ICP from doc 40 v6.1 is **retired from the public site** as of v2, though doc
-  40 itself has not been formally revised.
+Axession is the human and data layer for physical AI. Skilled people do real work in real places (hotels, warehouses,
+docks, cold rooms), and that work is turned into what robots need to learn and run:
+
+| Capability | What it is | Public status |
+|---|---|---|
+| **Capture** | Real work recorded with consent: first-person video and hand tracking, including mistakes and recoveries, labelled in the buyer's format | Pilot with partners |
+| **Simulate** | Sim-ready scans of real rooms, floors and stations | Exploring |
+| **Train** | Teleoperated demonstrations and scored test runs (success, failure, recovery) by trained operators | Partnering |
+| **Supervise** | Remote operators who step in when a robot gets stuck, and log every fix | Exploring |
+
+The arc behind the mission, shown as Now / Next / Future:
+1. **Teach (now):** capture, simulate, train and supervise robots for the teams building them.
+2. **Run (next):** robots working in partner sites, with our operators alongside.
+3. **Build our own (future):** automation made at home, for the industries we serve.
+
+Nothing beyond "Now" is promised with a date.
+
+### The edge we claim
+
+- **Skilled people, not gig footage:** work done by trained professionals, scored against the standards they are
+  trained on.
+- **Real places, not labs:** many working sites, so models see scene variety they don't get in a lab.
+- **The mistakes, not just the clean runs:** fumbles, re-grips and recoveries, labelled in detail.
+- **Consent you can trace:** a signed agreement with every site, opt-in from every worker, faces masked, a
+  chain-of-custody log for every clip.
+
+## Who the site speaks to
+
+| Audience | What they get | Where they land |
+|---|---|---|
+| **Robotics and AI teams** (the paying buyer) | Data, sim scans, teleop demonstrations and test runs, remote supervision | `/partners`, homepage |
+| **Hotels and hospitality operators** | A revenue share for work their team already does, with consent; first in line when automation arrives | `/hospitality` |
+| **Warehouse and logistics operators** (warehouses, plants, docks, cold storage) | The same partner-site offer | `/warehouses` |
+| **Training centres and agencies** | A partner route for skilled, trained workers | Homepage "Partner with us", contact form |
+| Investors, anyone else | A way to get in touch | Homepage contact form |
+
+### Open door, narrow spotlight
+
+- **Spotlight sectors** (marketed, with their own pages): **hospitality** and **warehouse & logistics**.
+- **Other use cases** (shown as a plain chip row, no status and no claim of work done): household & care, maritime,
+  cold chain, food processing, post-harvest agriculture, electronics assembly.
+- The door stays open: the homepage form asks "What should your robots learn?" so any team can describe other work.
+- The spotlight may change as sectors are validated. Change sectors in `content/home.ts` (`sectors`) and add or
+  retire a sector page; the hero and capabilities stay sector-neutral.
+
+### Geography
+
+Starting in the Philippines (NCR, CALABARZON, Central Luzon, Visayas, Mindanao). "Philippines" may appear in the hero
+sub-line, definitions, FAQ and the Vision band, but not in capability cards. Work outside the Philippines is "talk to
+us".
 
 ## How it is sold
 
-**Entry (free): the Floor Truth Check, two weeks.** Look-back (three months of disputed/short deliveries) or live
-shadow (photo checkpoints at the dock, read-only access to records). Nothing is sent on the client's behalf; they
-keep the report (₱ at risk, ₱ recoverable, top causes).
+- **No prices on the site.** No fees, ranges or `offers` in structured data.
+- **Licensing** (named on `/partners`, without prices): a non-exclusive library licence for most data, or a
+  time-limited exclusive capture that returns to the library after an agreed period.
+- **Partner sites** earn a share of the data revenue from work their team already does.
+- **Contact** is the only call to action: a short "I'm a…" form on the homepage, and a two-option form (partner
+  enquiry or a 20-minute call) on the sector and partner pages. No external scheduling link.
 
-**Core (paid, after the check):**
-1. **Loading Proof & Recovery** — photo checkpoints + CCTV clip per load, count vs. delivery receipt, shortage/damage
-   claims filed and chased to payment.
-2. **Inventory Truth** — counts from CCTV/photos/scans reconciled with the client's WMS/ERP/Excel; mismatches traced
-   and chased with suppliers.
+## Rules for copy
 
-**Add-ons (agent-run):** supplier follow-up, inbound/import documents (BOC/PEZA, demurrage), trucks and deliveries,
-freight/supplier bill checks, customer order updates. **Always included:** client portal, daily at-risk list, monthly
-peso report.
+**Use:** teach, real work, skilled people, capture, simulate, train, supervise, consent, hotels, warehouses,
+logistics.
 
-**Pricing is not published on the site** (carried over from the v1 rule). Price hypothesis under test (not shown
-publicly): roughly $300–800/site/month by bundle, plus a ~20–25% share of money recovered; month-to-month for
-founding sites (`ceo/13-strategy/go-to-market-marketing-sales/2026-11-20-plant-desk-offering-and-launch-prep.md`).
+**Never claim:**
+- Work we haven't done. Every capability carries an honest status chip (`Pilot with partners`, `Partnering`,
+  `Exploring`); nothing unreleased gets a date.
+- Numbers of sites, hours, people, clients or results. No invented logos, client names or testimonials. Sample
+  visuals are labelled "Illustration" or "Sample".
+- "Certified", or the name of any training authority, until a partnership is signed.
+- "Largest", "first", "cheapest", "unique".
+- Any security certification (no SOC 2 or third-party audit claim).
+- Phrases borrowed from competitors or reference sites ("data engine", "data foundation", "deployment layer").
 
-**Roadmap, not sold today:** dock camera kit → data partnership (consented, de-identified floor video, revenue share
-to the site) → robot pilot site program with robotics partners → remote robot supervision by PH operators. These
-appear on the homepage only as status-labelled tiles (`available` / `pilot with partners` / `partnering`) and in full
-on `/partners` — never promised with a date, never framed as replacing workers.
+**Never frame robots as replacing workers.** Frame the work as better and more dignified, paid, and done with
+consent: "take on the physical work", "safer, better work", "with consent".
 
-**Unlisted/retired:** `/desk` (v1's US Role Desk page) redirects to `/` and is dropped from the site entirely.
+**AI in headlines:** no "AI" or "AI-powered" in `<h1>`, `<h2>` or `<title>`. Physical AI may appear in eyebrows,
+body and keywords. The AI-use disclosure (`AI_DISCLOSURE` in `content/site.ts`) appears in the body and FAQ only.
 
-## Claims and tone
+**Sourced figures only,** each linked to its source.
 
-- Lead with what the client gets, not "AI". Keep "AI" out of headlines and `<h1>`/`<h2>`/titles; say it plainly in
-  the body and FAQ, and name every model's limits (people check uncertain counts, the client's team approves).
-- Sourced figures only, each linked (Kardex warehouse-leader survey; Portcalls/BOC Manila yard-use figure). No
-  invented results, logos, client names or testimonials. Sample visuals (the Floor Truth report, the load case card)
-  are labelled "Illustration" or "Sample", never shown as a real client's numbers.
-- No prices or price ranges anywhere on the site, including structured data (`offers` omitted from the `Service`
-  JSON-LD nodes).
-- No SOC 2 or other certification claim.
-- Robotics and floor-data language never frames automation as replacing workers: "take on the physical work",
-  "safer, better work", "with consent" — not "replace your staff".
+**Broad promise, specific proof:** the hero and capabilities are sector-neutral; sectors and examples appear lower on
+the page and on the sector pages.
 
-## Where this deviates from the approved plan, stated openly
+## Company facts
 
-- Doc 40 v6.1 §2–§5 (problem, solution, ICP), §7 (pricing), §11 (channels) still describe the US freight-exception
-  plan. Not edited yet; the Plant Desk decision defers that revision until the 2027-01-08 discovery gate shows
-  evidence (`ceo/03-decisions/2026-11-19-plant-desk-entry.md`).
-- Doc 44 v6 (`../business-plan/44-landing-page-content-v6.md`) is the old approved copy. Doc 44 v7, drafted from this
-  site's copy deck, needs Founder approval before it replaces v6 (spec 59 task 09).
-- Approving spec 59 means the website runs ahead of doc 40/44 until the gate. This is a known, recorded gap, not an
-  oversight.
-
-## Where things stand (2026-11-20)
-
-- Strategy: Plant Desk decided 2026-11-19 (medium option); narrative wording (umbrella + wedge, v3) approved
-  2026-11-20. Gate 2027-01-08: ≥10 plant conversations, ≥3 confirming the pain and ~$500–1,000/month, ≥1 paid pilot or
-  LOI; ≥3 of 10 open to floor capture with consent; ≥2 of 10 robotics buyers confirming paid-data/pilot demand.
-- Delivery: no hires before a paid pilot. A warehouse/manufacturing ops advisor is being sought now (equity only); a
-  part-time PH reviewer for evidence/counts starts only when the first live shadow begins.
-- This site (`rancada.com/v2/`) is mid-build (spec 59). `v1/` stays live and unchanged until v2 passes QA and the
-  Founder switches the domain.
+- **Name on the site:** Axession. Domain in code: `https://axession.com` (`SITE_URL` in `content/site.ts`).
+- **Entity:** a Philippine One Person Corporation is planned and not yet registered. Until it is, the legal pages and
+  structured data carry no registered address (`areaServed: Philippines` stands in).
+- **Data privacy:** the site and the work follow the Philippine Data Privacy Act; workers opt in, faces and trade
+  secrets are masked, and sites share in data revenue.
+- **Stage:** early. No paid work is shown as done, which is why every capability shows a status, not a result.

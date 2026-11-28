@@ -193,7 +193,7 @@ function sendEmailNotification(data, timestamp) {
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background-color: #000000; color: #ffffff; padding: 20px; text-align: center;">
-        <h1 style="margin: 0; font-size: 24px; font-weight: 300;">Rancada</h1>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 300;">Axession</h1>
         <p style="margin: 10px 0 0 0; font-size: 14px; color: #999999;">Alpha Partner Application</p>
       </div>
       
@@ -262,7 +262,7 @@ function sendEmailNotification(data, timestamp) {
       </div>
       
       <div style="background-color: #000000; color: #666666; padding: 20px; text-align: center; font-size: 12px;">
-        <p style="margin: 0;">This is an automated notification from the Rancada Alpha Partner Application Form.</p>
+        <p style="margin: 0;">This is an automated notification from the Axession Alpha Partner Application Form.</p>
       </div>
     </div>
   `;
@@ -292,7 +292,7 @@ ${data.message}
 Submitted: ${timestamp}
 View in Google Sheets: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}
 
-This is an automated notification from the Rancada Alpha Partner Application Form.
+This is an automated notification from the Axession Alpha Partner Application Form.
   `;
   
   MailApp.sendEmail({

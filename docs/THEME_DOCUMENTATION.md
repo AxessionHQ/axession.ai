@@ -1,8 +1,7 @@
 # Theme documentation
 
-This page is short on purpose. The design rules, tokens, components and layout patterns for the rancada.com site are in
-[`CLAUDE.md`](../CLAUDE.md) in the project root, which is the single source for them.
+This page is short on purpose. The design rules, colour tokens, fonts, components and layout patterns for the Axession
+site are in [`CLAUDE.md`](../CLAUDE.md) ("Design system" and "Components"), which is the single source for them.
+Colour values themselves live in `styles/index.css`.
 
-The earlier version of this file described a dark-and-light theme with a theme toggle, which the site no longer has.
-The design was rebuilt in technical-specs/54 (the "Case Ledger" system). The visual system is in
-`technical-specs/54-landing-page-v6/specs/00-design.md` §4.
+The site has one theme, dark ("night floor"), with occasional light bands. There is no theme toggle.

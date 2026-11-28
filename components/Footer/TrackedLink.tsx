@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /**
  * An external link that sends one analytics event when clicked. The only client code in the footer, so the rest of the
- * footer can render on the server (technical-specs/54 task 09, performance).
+ * footer can render on the server (performance).
  */
 export default function TrackedLink({
   href,

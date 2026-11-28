@@ -1,7 +1,7 @@
 import { cn } from "@/components/site/cn";
 
 /**
- * Keyword ticker under the hero (task 13). Decorative: the same words are in the page text, so it is hidden from
+ * Keyword ticker under the hero. Decorative: the same words are in the page text, so it is hidden from
  * assistive tech. The animation is CSS (.rc-marquee in styles/index.css) and stops for reduced-motion users.
  */
 const WORDS = ["Capture", "Simulate", "Train", "Supervise", "Hospitality", "Warehouses", "Logistics"];

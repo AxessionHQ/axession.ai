@@ -170,7 +170,7 @@ const paths: Record<string, ReactNode> = {
       <path d="M16 2v4M8 2v4M3 10h18" />
     </>
   ),
-  // Why Rancada (task 13): real sites, the human and robot pair, documented consent, and engineering.
+  // Why Axession: real sites, the human and robot pair, documented consent, and engineering.
   site: (
     <>
       <path d="M3 21V9l9-6 9 6v12" />

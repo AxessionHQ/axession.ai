@@ -1,7 +1,5 @@
 /**
- * Supporting answer pages. Off for v2 (technical-specs/59-landing-page-v2/specs/00-design.md §2, §6): the v1 freight
- * answer pages (detention, demurrage, invoice audit, glossary) don't carry over to the Plant Desk narrative, and no
- * new ones are written for this release.
+ * Supporting answer pages. Off: none are written for the current site.
  *
  * PUBLISHING: ANSWER_PAGES_LIVE stays false. While false, `/[slug]` 404s on any slug (dynamicParams is off), and
  * answer pages are left out of the sitemap, llms.txt, the footer and the homepage. The types and helpers stay so the
