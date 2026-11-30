@@ -24,16 +24,16 @@ export type LegalDoc = {
 /** Shown until the Philippine entity is registered. Replace in both documents when it is. */
 export const ENTITY_PLACEHOLDER = "[Registered company name and address to be added on registration]";
 
-export const LEGAL_EMAIL = "legal@axession.com";
-export const PRIVACY_EMAIL = "privacy@axession.com";
-export const SUPPORT_EMAIL = "support@axession.com";
+export const LEGAL_EMAIL = "legal@axession.ai";
+export const PRIVACY_EMAIL = "privacy@axession.ai";
+export const SUPPORT_EMAIL = "support@axession.ai";
 
 export const terms: LegalDoc = {
   title: "Terms of Use",
   description:
     "The terms for using the Axession website and contacting us, and how our work with robotics teams, partner sites and workers is agreed.",
   intro:
-    "These terms cover your use of axession.com and anything you send us through it. Work with Axession itself, whether you are a robotics or AI team, a partner site or a worker taking part in a capture, is always set out in a separate written agreement.",
+    "These terms cover your use of axession.ai and anything you send us through it. Work with Axession itself, whether you are a robotics or AI team, a partner site or a worker taking part in a capture, is always set out in a separate written agreement.",
   sections: [
     {
       id: "who-we-are",
@@ -215,7 +215,7 @@ export const privacy: LegalDoc = {
         "This policy covers:",
         {
           list: [
-            "visitors to axession.com;",
+            "visitors to axession.ai;",
             "people who contact us, including staff of robotics and AI teams, partner sites and training centres;",
             "workers and operators who take part in captures, demonstrations, test runs or remote supervision;",
             "other people who may appear in a recording at a partner site, such as co-workers or guests.",

@@ -105,7 +105,7 @@ the page and on the sector pages.
 
 ## Company facts
 
-- **Name on the site:** Axession. Domain in code: `https://axession.com` (`SITE_URL` in `content/site.ts`).
+- **Name on the site:** Axession. Domain in code: `https://axession.ai` (`SITE_URL` in `content/site.ts`).
 - **Entity:** a Philippine One Person Corporation is planned and not yet registered. Until it is, the legal pages and
   structured data carry no registered address (`areaServed: Philippines` stands in).
 - **Data privacy:** the site and the work follow the Philippine Data Privacy Act; workers opt in, faces and trade

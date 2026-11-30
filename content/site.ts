@@ -31,7 +31,7 @@ export const SITE_NAME = "Axession";
 export const TAGLINE = "We teach machines real work.";
 
 /** Canonical origin, used for sitemap, robots, llms.txt and structured data. */
-export const SITE_URL = "https://axession.com";
+export const SITE_URL = "https://axession.ai";
 
 /**
  * Date shown as "Last updated" and used in sitemap lastModified. Update it on each release.

@@ -17,7 +17,7 @@ export type RequestType = "partner" | "call";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const SUPPORT_EMAIL = "support@axession.com";
+const SUPPORT_EMAIL = "support@axession.ai";
 // Five seconds between submissions. The button is also disabled while a request is in flight.
 const COOLDOWN_MS = 5000;
 
