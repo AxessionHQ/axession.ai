@@ -4,9 +4,12 @@
 
 export const hero = {
   eyebrow: "Where we work: hospitality",
-  headline: "Rooms, laundry and food service — real work, ready to teach machines.",
+  headline: "Trained hospitality professionals, teaching machines real work.",
+  // Previous underline (capability-first, replaced 2026-11-30 by the hybrid positioning decision):
+  // underline:
+  //   "Axession captures, simulates, trains and supervises robots on the work your team already does, with consent and a share of the revenue for your site.",
   underline:
-    "Axession captures, simulates, trains and supervises robots on the work your team already does, with consent and a share of the revenue for your site.",
+    "Your trained team demonstrates the work robots need to learn and helps evaluate them, with consent and a share of the revenue for your site.",
 };
 
 export const examples = {

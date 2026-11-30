@@ -4,7 +4,8 @@ import { cn } from "@/components/site/cn";
  * Keyword ticker under the hero. Decorative: the same words are in the page text, so it is hidden from
  * assistive tech. The animation is CSS (.rc-marquee in styles/index.css) and stops for reduced-motion users.
  */
-const WORDS = ["Capture", "Simulate", "Train", "Supervise", "Hospitality", "Warehouses", "Logistics"];
+// Previous (replaced 2026-11-30, hybrid positioning): const WORDS = ["Capture", "Simulate", "Train", "Supervise", "Hospitality", "Warehouses", "Logistics"];
+const WORDS = ["Demonstrate", "Simulate", "Evaluate", "Operate", "Hospitality", "Warehouses", "Logistics"];
 
 export default function KeywordBand({ className }: { className?: string }) {
   const row = WORDS.map((w) => (

@@ -13,14 +13,17 @@ import { homepageGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 
 // Homepage metadata, built on the mission line. No prices in any of it.
+// Previous homepage description (capability-first, replaced 2026-11-30 by the hybrid positioning decision):
+// const HOME_DESCRIPTION =
+//   "Real work done by skilled people, captured with consent, for robots to learn: data, simulation, training and supervision, starting with hotels, warehouses and logistics.";
 const HOME_DESCRIPTION =
-  "Real work done by skilled people, captured with consent, for robots to learn: data, simulation, training and supervision, starting with hotels, warehouses and logistics.";
+  "Demonstrations, evaluations and remote operation for your robots, by skilled hospitality and warehouse professionals, delivered as training-ready data. Starting in the Philippines.";
 const HOME_HEADLINE = "We teach machines real work.";
 
 export const metadata: Metadata = {
   ...pageMetadata({
     path: "/",
-    title: "Axession: we teach machines real work",
+    title: "Axession: We teach machines real work",
     socialTitle: HOME_HEADLINE,
     description: HOME_DESCRIPTION,
   }),

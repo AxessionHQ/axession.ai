@@ -1,20 +1,25 @@
 /**
- * Copy for /partners (robotics and AI teams): capture, simulation, training and supervision, aligned to the four
+ * Copy for /partners (robotics teams): demonstrate, simulate, evaluate and operate, aligned to the four
  * homepage capabilities.
  */
 import type { Status } from "./home";
 
 export const hero = {
-  eyebrow: "For robotics and AI teams",
+  // Previous (replaced 2026-11-30, hybrid positioning): eyebrow: "For robotics and AI teams",
+  eyebrow: "For robotics teams: skilled people, real sites",
   headline: "Real work, ready for your robots.",
+  // Previous (replaced 2026-11-30, hybrid positioning):
+  // underline:
+  //   "Axession captures, simulates, trains and supervises robots on real work done by skilled people in the Philippines, starting with hospitality, warehouses and logistics.",
   underline:
-    "Axession captures, simulates, trains and supervises robots on real work done by skilled people in the Philippines, starting with hospitality, warehouses and logistics.",
+    "Skilled hospitality and warehouse professionals demonstrate real tasks for your robots and evaluate them at real working sites in the Philippines, and in time operate them remotely. Delivered as training-ready data.",
 };
 
 export const blocks: { icon: string; title: string; line: string; status: Status; extras?: string[] }[] = [
   {
     icon: "camera",
-    title: "Capture",
+    // Previous (replaced 2026-11-30, hybrid positioning): title: "Capture",
+    title: "Demonstrate",
     line: "First-person and hand-tracking video of real tasks, including the mistakes and recoveries, labelled and delivered in your format; consented, de-identified, rights documented.",
     status: "pilot",
     extras: [],
@@ -28,14 +33,18 @@ export const blocks: { icon: string; title: string; line: string; status: Status
   },
   {
     icon: "robot",
-    title: "Train",
-    line: "Teleoperated demonstrations and scored test runs on real tasks, by trained operators, human and robot in the same scene.",
+    // Previous (replaced 2026-11-30, hybrid positioning): title: "Train",
+    // Previous (replaced 2026-11-30, hybrid positioning): line: "Teleoperated demonstrations and scored test runs on real tasks, by trained operators, human and robot in the same scene.",
+    // Previous (replaced 2026-11-30, hybrid positioning): extras: ["Scored evaluation runs on real tasks (success, failure, recovery)."],
+    title: "Evaluate",
+    line: "Our people run and score your robot on real tasks (success, failure, recovery) next to how a professional does it, in the same scene.",
     status: "partnering",
-    extras: ["Scored evaluation runs on real tasks (success, failure, recovery)."],
+    extras: [],
   },
   {
     icon: "pair",
-    title: "Supervise",
+    // Previous (replaced 2026-11-30, hybrid positioning): title: "Supervise",
+    title: "Operate",
     line: "Remote operators who step in when your robot gets stuck, and log every fix so the next one is automatic.",
     status: "partnering",
     extras: [],

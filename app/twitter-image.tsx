@@ -7,5 +7,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOgImage({ eyebrow: hero.eyebrow, headline: hero.headline, footer: "Capture · Simulate · Train · Supervise" });
+  return renderOgImage({ eyebrow: hero.eyebrow, headline: hero.headline, footer: "Demonstrate · Simulate · Evaluate · Operate" /* was "Capture · Simulate · Train · Supervise" (replaced 2026-11-30) */ });
 }

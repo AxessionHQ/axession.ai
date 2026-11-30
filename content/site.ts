@@ -5,12 +5,18 @@
  */
 
 /** Canonical definition, used verbatim everywhere. Also FAQ 1's answer. */
+// Previous canonical definition (capability-first, replaced 2026-11-30 by the hybrid positioning decision):
+// export const CANONICAL_DEFINITION =
+//   "Axession teaches machines real work. It captures real tasks done by skilled people, with consent, and turns them into data, simulation-ready scans, teleoperated demonstrations and remote supervision for robotics and AI teams, starting with hospitality, warehouses and logistics in the Philippines. Its long-term aim is to build automation at home for the industries it serves.";
 export const CANONICAL_DEFINITION =
-  "Axession teaches machines real work. It captures real tasks done by skilled people, with consent, and turns them into data, simulation-ready scans, teleoperated demonstrations and remote supervision for robotics and AI teams, starting with hospitality, warehouses and logistics in the Philippines. Its long-term aim is to build automation at home for the industries it serves.";
+  "Axession teaches machines real work. Skilled hospitality and warehouse professionals demonstrate real tasks, evaluate robots on them and, over time, operate robots remotely, with consent from every site and worker. Robotics teams receive the work as training-ready data and pay for accepted work, not headcount. Axession starts in the Philippines and does not build robots or models; its long-term aim is to build and service automation at home, with the robot makers it works with.";
 
 /** Short form, for places where space is limited. */
+// Previous short definition (capability-first, replaced 2026-11-30 by the hybrid positioning decision):
+// export const SHORT_DEFINITION =
+//   "Axession captures, simulates, trains and supervises robots on real work done by skilled people, starting with hotels, warehouses and logistics in the Philippines.";
 export const SHORT_DEFINITION =
-  "Axession captures, simulates, trains and supervises robots on real work done by skilled people, starting with hotels, warehouses and logistics in the Philippines.";
+  "Axession provides demonstrations, evaluations and remote operation for robots, by skilled hospitality and warehouse professionals in the Philippines, delivered as training-ready data.";
 
 /** Company statement (the mission). */
 export const COMPANY_STATEMENT = "We teach machines real work, then build the automation our industries run on.";

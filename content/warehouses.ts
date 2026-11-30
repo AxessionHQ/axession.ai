@@ -5,9 +5,12 @@
 
 export const hero = {
   eyebrow: "Where we work: warehouses & logistics",
-  headline: "Picking, packing, loading and cold rooms — real work, ready to teach machines.",
+  headline: "Skilled warehouse teams, teaching machines real work.",
+  // Previous underline (capability-first, replaced 2026-11-30 by the hybrid positioning decision):
+  // underline:
+  //   "Axession captures, simulates, trains and supervises robots on the work your floor already does, with consent and a share of the revenue for your site.",
   underline:
-    "Axession captures, simulates, trains and supervises robots on the work your floor already does, with consent and a share of the revenue for your site.",
+    "Your skilled floor team demonstrates the work robots need to learn and helps evaluate them, with consent and a share of the revenue for your site.",
 };
 
 export const examples = {
