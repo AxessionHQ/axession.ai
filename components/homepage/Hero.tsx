@@ -45,8 +45,8 @@ export default function Hero() {
 
       <Container wide>
         <div className="mx-auto max-w-[860px] text-left sm:text-center">
-          <p className="mb-6 text-xs font-mono font-medium uppercase tracking-[0.2em] text-rc-gold">{hero.eyebrow}</p>
-          <h1 className="font-math mb-7 text-[54px] font-normal leading-[1.06] text-rc-ink sm:text-[52px] md:text-[56px] lg:text-[64px]">
+          <p className="mb-6 whitespace-nowrap text-[10px] font-mono font-medium uppercase tracking-[0.12em] text-rc-gold sm:text-xs sm:tracking-[0.2em]">{hero.eyebrow}</p>
+          <h1 className="font-math mb-7 text-[54px] font-normal leading-[0.94] text-rc-ink sm:leading-[1.06] sm:text-[52px] md:text-[56px] lg:text-[64px]">
             {hero.headline}
           </h1>
           <p className="mb-9 max-w-[690px] sm:mx-auto text-lg font-light text-rc-body md:text-[19px]">{hero.underline}</p>

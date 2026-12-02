@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import TrackedLink from "./TrackedLink";
-import { TAGLINE, LINKEDIN_URL } from "@/content/site";
+import { TAGLINE } from "@/content/site";
 
 /**
  * Footer. Night tone. One link list: the sector and partner
- * pages, the legal pages and LinkedIn. Server-rendered; the one client piece is the LinkedIn link, which sends
- * its analytics event (TrackedLink).
+ * pages and the legal pages. LinkedIn is hidden for now. Server-rendered.
  */
 const links = [
   { label: "Warehouses & logistics", href: "/warehouses" },
@@ -42,11 +40,6 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
-              <li>
-                <TrackedLink href={LINKEDIN_URL} eventValue="Footer - LinkedIn" className={linkClass}>
-                  LinkedIn
-                </TrackedLink>
-              </li>
             </ul>
           </nav>
         </div>
