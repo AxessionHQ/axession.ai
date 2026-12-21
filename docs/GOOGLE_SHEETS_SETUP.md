@@ -155,9 +155,13 @@ switching it on.
 
 ## Troubleshooting
 
-- **Success message, but no row:** the form posts with `mode: "no-cors"`, so the browser can't see script errors.
-  Check the script's **Executions** log in Apps Script, confirm the deployment is the latest version, and check the
-  URL in `.env.local`.
+- **Success message, but no row:** the form posts with `mode: "no-cors"`, so the browser can't see script errors,
+  and runs by anonymous visitors often show "Completed" in **Executions** with no log lines. Open the **Form errors**
+  tab (created on the first rejection; `ERROR_SHEET_NAME`): each row gives the reason. `invalid-input-secret` means
+  the secret key in the script is wrong; `browser-error` or a hostname problem means the site's domain (or
+  `localhost`) isn't listed on the reCAPTCHA site; `score too low` means reCAPTCHA scored the visit below
+  `RECAPTCHA_SCORE_THRESHOLD`. If no Form errors tab appears either, check that the URL in `.env.local` is this
+  script's deployment, and that you're looking at the spreadsheet the script is attached to.
 - **"Script requires authorisation":** run any function once in the Apps Script editor and accept the permissions.
 - **reCAPTCHA failures:** the site key and secret key must come from the same reCAPTCHA site, and the domain must be
   listed there.

@@ -27,6 +27,11 @@ const ENABLE_CONTACT_NOTIFICATIONS = true; // Set to false to disable email noti
 const RECAPTCHA_SECRET_KEY = 'your_recaptcha_secret_key_here'; // Get this from Google reCAPTCHA admin console
 const RECAPTCHA_SCORE_THRESHOLD = 0.5; // Minimum score to accept submission (0.0 to 1.0)
 
+// Rejected submissions are recorded on this tab (time, request type, page, reason; no personal data). The form posts
+// with no-cors and can't read the script's reply, and logs of anonymous web-app runs often don't show in Executions,
+// so this tab is where to look when the form says "Thanks" but no row appears. Set to '' to turn it off.
+const ERROR_SHEET_NAME = 'Form errors';
+
 // Sheet columns, in order: timestamp, then the form's payload keys (components/homepage/ContactForm.tsx).
 const CONTACT_HEADERS = [
   'Timestamp',
@@ -102,26 +107,27 @@ function verifyRecaptcha(token) {
     muteHttpExceptions: true
   };
 
+  let result;
   try {
-    const response = UrlFetchApp.fetch(url, options);
-    const result = JSON.parse(response.getContentText());
-
-    if (!result.success) {
-      console.error('reCAPTCHA verification failed:', result);
-      throw new Error('reCAPTCHA verification failed');
-    }
-
-    // Check score (reCAPTCHA v3 returns a score from 0.0 to 1.0)
-    if (result.score < RECAPTCHA_SCORE_THRESHOLD) {
-      console.error('reCAPTCHA score too low:', result.score);
-      throw new Error('reCAPTCHA verification failed: score too low');
-    }
-
-    return result;
+    result = JSON.parse(UrlFetchApp.fetch(url, options).getContentText());
   } catch (error) {
-    console.error('reCAPTCHA verification error:', error);
-    throw new Error('reCAPTCHA verification failed');
+    throw new Error('reCAPTCHA verification failed: could not reach Google (' + error + ')');
   }
+
+  // Keep Google's reason (e.g. invalid-input-secret = wrong secret key; browser-error or a hostname problem = the
+  // site's domain isn't listed on the reCAPTCHA site), so the Form errors tab says what to fix.
+  if (!result.success) {
+    throw new Error('reCAPTCHA verification failed: ' + (result['error-codes'] || []).join(', ') +
+      (result.hostname ? ' (hostname ' + result.hostname + ')' : ''));
+  }
+
+  // Check score (reCAPTCHA v3 returns a score from 0.0 to 1.0)
+  if (result.score < RECAPTCHA_SCORE_THRESHOLD) {
+    throw new Error('reCAPTCHA score too low: ' + result.score + ' (threshold ' + RECAPTCHA_SCORE_THRESHOLD +
+      ', hostname ' + result.hostname + ')');
+  }
+
+  return result;
 }
 
 /**
@@ -260,7 +266,36 @@ function doPost(e) {
 
   } catch (error) {
     console.error('Error:', error);
+    recordError(error, e);
     return jsonResponse({ success: false, message: 'Failed to send request', error: error.toString() });
+  }
+}
+
+/**
+ * Write a rejected submission's reason to the Form errors tab. Only the request type and page are kept from the
+ * submission, never names or answers. Never throws: a failure here must not hide the original error.
+ */
+function recordError(error, e) {
+  if (!ERROR_SHEET_NAME) return;
+  try {
+    let requestType = '';
+    let page = '';
+    try {
+      const data = JSON.parse(e.postData.contents);
+      requestType = String(data.request_type || '');
+      page = String(data.page || '');
+    } catch (parseError) {
+      requestType = '(unreadable request)';
+    }
+    const sheet = getSheet(SpreadsheetApp.getActiveSpreadsheet(), ERROR_SHEET_NAME, ['Timestamp', 'Request type', 'Page', 'Error']);
+    sheet.appendRow([
+      Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss'),
+      asCell(requestType),
+      asCell(page),
+      asCell(String(error)),
+    ]);
+  } catch (logError) {
+    console.error('Could not record the error:', logError);
   }
 }
 
