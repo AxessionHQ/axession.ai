@@ -6,6 +6,7 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import Button from "@/components/site/Button";
 import Icon, { type IconName } from "@/components/site/Icon";
 import { cn } from "@/components/site/cn";
+import { COOLDOWN_MS, SUPPORT_EMAIL, inputClass, labelClass, textareaClass } from "@/components/site/formStyles";
 import { finalCta, simpleContact } from "@/content/home";
 
 /**
@@ -16,10 +17,6 @@ import { finalCta, simpleContact } from "@/content/home";
 export type RequestType = "partner" | "call";
 
 type Status = "idle" | "submitting" | "success" | "error";
-
-const SUPPORT_EMAIL = "support@axession.ai";
-// Five seconds between submissions. The button is also disabled while a request is in flight.
-const COOLDOWN_MS = 5000;
 
 const SITE_TYPES = ["Hotel or resort", "Warehouse", "Plant", "Training centre", "Other"];
 const REGIONS = ["NCR", "CALABARZON", "Central Luzon", "Visayas", "Mindanao", "Outside PH"];
@@ -46,11 +43,6 @@ const SUCCESS_MESSAGE: Record<RequestType, string> = {
   partner: finalCta.byType.partner.success,
   call: finalCta.byType.call.success,
 };
-
-const inputClass =
-  "w-full min-h-[44px] border-0 border-b border-rc-rule bg-transparent px-0 py-2 text-[16px] text-rc-ink placeholder:text-rc-muted/70 focus:border-rc-amber focus:ring-0 transition-colors";
-
-const labelClass = "flex flex-col gap-1.5 text-xs uppercase tracking-[0.12em] text-rc-muted";
 
 export default function ContactForm({
   requestType,
@@ -273,7 +265,7 @@ export default function ContactForm({
             name="message"
             rows={3}
             placeholder={simple ? simpleContact.messagePlaceholder : undefined}
-            className="w-full resize-none border-0 border-b border-rc-rule bg-transparent px-0 py-2 text-[16px] text-rc-ink placeholder:text-rc-muted/70 focus:border-rc-amber focus:ring-0"
+            className={textareaClass}
           />
         </label>
       </div>

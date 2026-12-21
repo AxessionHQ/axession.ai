@@ -131,6 +131,28 @@
   outline-color: rgb(var(--rc-glow));
 }
 
+/* Light theme for a whole page or band (used by /operators). Remaps the rc-* tokens to the on-light palette inside
+   it, so components written for the dark site (forms, buttons, cards) turn light without a second version. Buttons
+   keep the orange with dark text. The focus ring darkens to stay visible on the light background. */
+.rc-light {
+  --rc-cream: var(--rc-on-light-bg);
+  --rc-sand: var(--rc-on-light-sand);
+  --rc-card: var(--rc-on-light-card);
+  --rc-rule: var(--rc-on-light-rule);
+  --rc-ledger: var(--rc-on-light-rule);
+  --rc-ink: var(--rc-on-light-ink);
+  --rc-body: var(--rc-on-light-body);
+  --rc-muted: var(--rc-on-light-muted);
+  --rc-gold: var(--rc-on-light-accent);
+  --rc-amber-text: var(--rc-on-light-accent);
+  color-scheme: light;
+  background-color: rgb(var(--rc-on-light-bg));
+  color: rgb(var(--rc-on-light-body));
+}
+.rc-light :focus-visible {
+  outline-color: rgb(var(--rc-on-light-amber));
+}
+
 
 /* Capabilities: line art draws on and the pipeline rail extends when the section scrolls into view.
    Armed only after JavaScript runs (data-draw="ready"), so everything shows without it, and reduced-motion users get the final state. */

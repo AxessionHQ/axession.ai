@@ -202,7 +202,7 @@ export const terms: LegalDoc = {
 export const privacy: LegalDoc = {
   title: "Privacy Policy",
   description:
-    "How Axession collects, uses and protects personal data: website visitors, people who contact us, partner sites, and workers who take part in captures.",
+    "How Axession collects, uses and protects personal data: website visitors, people who contact us or apply to work with us, partner sites, and workers who take part in captures.",
   intro:
     "Axession teaches machines real work, which means recording real people doing real tasks. That makes privacy and consent central to everything we do. This policy explains what personal data we collect, why, who receives it, and the rights you have under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).",
   sections: [
@@ -217,6 +217,7 @@ export const privacy: LegalDoc = {
           list: [
             "visitors to axession.ai;",
             "people who contact us, including staff of robotics and AI teams, partner sites and training centres;",
+            "people who apply to work with us through our application page (axession.ai/operators);",
             "workers and operators who take part in captures, demonstrations, test runs or remote supervision;",
             "other people who may appear in a recording at a partner site, such as co-workers or guests.",
           ],
@@ -228,6 +229,7 @@ export const privacy: LegalDoc = {
       title: "2. What we collect",
       body: [
         { label: "When you contact us:", text: "your name, work email, company, and, if you give them, your role, phone number, message and who you are (for example a robotics team or a hotel). Partner enquiries can also include the type of site, number of sites, region and whether the site has CCTV. We record the page the form was sent from." },
+        { label: "When you apply to work with us:", text: "your name, email, mobile number and city; the roles you're interested in; your current or most recent job; your background, experience and a short written answer in English; your internet set-up, shift availability and languages; whether you could take part in self-paced learning and get an NBI clearance; how you heard about us and who referred you; and the post or channel your link came from. We don't ask for IDs, photos, your birthday or salary history." },
         { label: "When you visit the site:", text: "usage data collected through Google Analytics (pages viewed, device and browser type, approximate location) and the signals Google reCAPTCHA uses to tell people from bots." },
         { label: "When you take part in a capture (workers and operators):", text: "your consent record; your name, contact details and payment details so we can pay you; and the recordings themselves, which can include first-person video, hand and body movement (hand tracking), images of your face and body before masking, your voice, and labels describing the task. For test runs and remote supervision, we also record operator actions and session logs. We may record training and skill information, such as quality scores against the standards you are trained on." },
         { label: "At partner sites:", text: "scans and recordings of rooms, floors and stations, which may incidentally show other people. We work to avoid recording anyone who hasn't agreed, and mask anyone who appears." },
@@ -242,6 +244,7 @@ export const privacy: LegalDoc = {
         {
           list: [
             { label: "To reply to you and follow up on your enquiry:", text: "our legitimate interest in responding to people who contact us." },
+            { label: "To consider you for paid work, and contact you about it, when you apply:", text: "your consent, given on the application form. Only the hiring team can see applications." },
             { label: "To record, label and de-identify captures, and to license the de-identified data to robotics and AI teams for training, evaluating and operating robots and AI systems:", text: "the written consent of each worker who takes part, and our agreements with partner sites." },
             { label: "To pay workers and partner sites:", text: "our agreements with them, and our legal obligations for tax and accounting." },
             { label: "To run test runs and remote supervision sessions:", text: "our agreements with buyers and sites, and the consent of the operators involved." },
@@ -279,7 +282,7 @@ export const privacy: LegalDoc = {
           list: [
             { label: "Robotics and AI teams:", text: "receive de-identified capture data under a written licence that limits its use to training, evaluating and operating robots and AI systems, and forbids re-identification. Licensing this data is the core of our business, and it happens only under the consents above." },
             { label: "Partner sites:", text: "may receive recordings made at their own site, under their site agreement." },
-            { label: "Service providers:", text: "companies that host, store and process data for us under contract, including Google (email, the contact form's spreadsheet, Analytics and reCAPTCHA), cloud storage and computing providers, labelling tools, and AI model providers that process data on our instructions." },
+            { label: "Service providers:", text: "companies that host, store and process data for us under contract, including Google (email, the spreadsheet behind our contact and application forms, Analytics and reCAPTCHA), cloud storage and computing providers, labelling tools, and AI model providers that process data on our instructions." },
             { label: "Authorities:", text: "where the law requires it." },
             { label: "A buyer of our business:", text: "if Axession is sold or merged, under the same protections." },
           ],
@@ -309,6 +312,7 @@ export const privacy: LegalDoc = {
         {
           list: [
             { label: "Enquiries:", text: "for up to two years after our last contact with you, unless they lead to an agreement, or until you ask us to delete them." },
+            { label: "Applications:", text: "deleted within 6 months if you're not selected. If you join our candidate pool, we keep your application while you're in it, until you ask us to delete it." },
             { label: "Unmasked recordings:", text: "only as long as needed to label, mask and check the data, and no longer than the site agreement allows." },
             { label: "De-identified capture data:", text: "for as long as it is in our library or under licence, unless consent is withdrawn (section 4)." },
             { label: "Consent and chain-of-custody records:", text: "for as long as we hold or license any data they cover, and afterwards for as long as needed to show that consent was given." },

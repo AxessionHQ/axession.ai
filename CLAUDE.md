@@ -17,9 +17,10 @@ robots learn?" so any team can get in touch.
 - **No prices on the site.** No fees, price ranges, or `offers` in structured data.
 - **Every capability carries an honest status chip** (`Pilot with partners`, `Partnering`, `Exploring`). Nothing
   unreleased gets a date. `STATUS_LABEL` in `content/home.ts` holds the default labels; cards may override the text.
-- **Contact is the only call to action.** The homepage uses the short "I'm a…" form (`simpleContact`), sent as a
-  `call` request with the audience prefixed to the message. Sector pages and `/partners` use the two-option form:
-  `partner` (the default there) or `call`. No external scheduling link.
+- **Contact is the only call to action,** except on `/operators`, where it's the application form. The homepage uses
+  the short "I'm a…" form (`simpleContact`), sent as a `call` request with the audience prefixed to the message.
+  Sector pages and `/partners` use the two-option form: `partner` (the default there) or `call`. No external
+  scheduling link.
 - **Less text, more visuals.** Each section has a one-line answer; detail is carried by icons, figures and cards. The
   canonical definition lives in FAQ 1, the structured data, llms.txt and the page description, not as a visible
   paragraph on the homepage.
@@ -38,10 +39,12 @@ robots learn?" so any team can get in touch.
 | Homepage copy (every section, FAQ, contact copy, status labels) | `content/home.ts` |
 | Site-wide definitions, company statement, tagline, `SITE_URL`, `LAST_UPDATED`, social image | `content/site.ts` |
 | Sector and partner page copy | `content/warehouses.ts`, `content/hospitality.ts`, `content/partners.ts` |
+| Application page copy and form options (`/operators`) | `content/operators.ts` |
 | Answer pages (off; type and helpers kept) | `content/answers.ts` |
 | Homepage sections | `components/homepage/` (one component per section) |
 | Sector page template (hero, examples, FAQ subset, contact) | `components/sectors/SectorPageLayout.tsx` |
 | Contact form and its reCAPTCHA gate | `components/homepage/ContactSection.tsx`, `ContactForm.tsx`, `RecaptchaGate.tsx` |
+| Application form (`/operators`) | `components/operators/ApplyForm.tsx` (shared input styles in `components/site/formStyles.ts`) |
 | Capability figures and visuals | `components/visuals/` (`CapabilityFigure`, `CapabilityExtras`, `DrawOnView`) |
 | Shared primitives (Section, Container, Button, Card, DataTable, StatusTile, FaqItem, Icon) | `components/site/` |
 | Header (nav in `menuData.tsx`), footer | `components/Header/`, `components/Footer/` |
@@ -51,7 +54,7 @@ robots learn?" so any team can get in touch.
 | Crawl and share files | `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts`, `app/manifest.ts` |
 | Legal pages (copy, then layout) | `content/legal.ts`, `components/legal/LegalPage.tsx`; routes `app/terms/page.tsx`, `app/privacy/page.tsx` |
 | Redirects for retired pages | `next.config.js` |
-| Contact form backend | `google-apps-script/contact-form-v2.gs` (sheet tab `Contacts v2`; setup in `docs/GOOGLE_SHEETS_SETUP.md`) |
+| Contact and application form backend | `google-apps-script/contact-form-v2.gs` (tabs `Contacts v2` and `Applicants`; setup in `docs/GOOGLE_SHEETS_SETUP.md`) |
 | Image and video credits | `public/images/CREDITS.md` |
 
 When copy changes, change it in `content/` first. JSON-LD, llms.txt and the share images read the same arrays, so they
@@ -67,6 +70,10 @@ means updating each page's `faqQuestions` too.
 - `/warehouses`: Warehouse & logistics sector page (partner sites and robotics teams).
 - `/hospitality`: Hospitality sector page, same template as `/warehouses`.
 - `/partners`: robotics and AI teams: the four capabilities, licensing (no prices) and consent.
+- `/operators`: "Join the Proving Ground". Light theme: a short header, the application form centred right under it
+  (`apply`, to the **Applicants** tab; roles: Proving Ground and Operations Lead, demonstrator, student, remote
+  operator later), then the "we're early" note. A candidate pool, not a job opening: no pay amounts and no
+  `JobPosting` markup. Linked from the footer ("Operators"); `?src=` tags the channel.
 - `/terms`, `/privacy`, `/error` and the 404 page are styled to the site.
 - `/[slug]` answer pages are off; `dynamicParams` stays off, so any slug 404s.
 - Retired paths (`/desk`, `/for-brokers`, `/for-carriers`, `/solution`, `/vision`) redirect permanently.
@@ -112,7 +119,9 @@ renamed; renaming is a follow-up.
 | `rc-paper` | `#f3ead9` | Light text on dark bands |
 
 Sections that switch to a light band (for example "Where we work") use the `--rc-on-light-*` variables, referenced as
-`rgb(var(--rc-on-light-*))`.
+`rgb(var(--rc-on-light-*))`. A whole light page (`/operators`) instead wraps its content in `.rc-light`
+(`styles/index.css`), which remaps the `rc-*` tokens to the light palette, so shared components (forms, buttons)
+turn light unchanged. The fixed header stays dark: put a 72px `bg-rc-cream` strip above the light content.
 
 Fonts: `font-sans` (Inter, the body face), `font-math` (Libertinus Math, the display serif, loaded from a stylesheet
 link because `next/font` doesn't offer it), `font-mono` (IBM Plex Mono, for figures and labels), `font-jost` (Jost,
@@ -149,7 +158,7 @@ npx next lint
 ```
 
 QA bar for release: the type check, lint, a production build, Lighthouse mobile 90+ on performance, accessibility,
-best practices and SEO for `/`, `/warehouses`, `/hospitality` and `/partners`, and a text search of the built HTML
+best practices and SEO for `/`, `/warehouses`, `/hospitality`, `/partners` and `/operators`, and a text search of the built HTML
 for phrases that must not appear: `SOC 2`, `certified`, `Floor Truth`, `Plant Desk`, `training ground`, `3PL`,
 `detention`, `replace` (next to workers or staff), `largest`, `cheapest`, a `$` or `₱` followed by a digit outside a
 labelled sample, and `AI` inside `<h1>`, `<h2>` or `<title>`. Measure Lighthouse on a production build; `next dev`
@@ -197,7 +206,7 @@ Git, branch `main`, remote `https://github.com/AxessionHQ/axession.ai`.
 - **Share images** are generated per route from the page's own headline. A new page needs its own
   `opengraph-image.tsx` and `twitter-image.tsx` (copy an existing pair), or it shares without an image.
 - **Structured data:** each page renders one JSON-LD graph from `lib/schema.ts` (`homepageGraph`, `sectorGraph`,
-  `partnersGraph`, `legalGraph`). FAQPage lists only the questions visible on that page; the homepage has no FAQ,
+  `partnersGraph`, `operatorsGraph`, `legalGraph`). FAQPage lists only the questions visible on that page; the homepage has no FAQ,
   so it has no FAQPage. Capabilities appear as `Service` nodes with their status in the description, never with
   `offers`.
 - **FAQ answers** (`faq` in `content/home.ts`) are written to be quoted on their own: each names Axession and

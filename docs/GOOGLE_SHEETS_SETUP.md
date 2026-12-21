@@ -10,6 +10,7 @@ Google Sheet and emails a notification. The script is `google-apps-script/contac
 |---|---|---|
 | Homepage (`/#contact`) | Short "I'm a…" form: name, work email, company, who you are, role, phone, message | `call`, with `[I'm a: …]` prefixed to the message |
 | `/warehouses`, `/hospitality`, `/partners` | Two-option form: **Partner with us** (default) or **20-minute call** | `partner` or `call` |
+| `/operators` | Application form (`components/operators/ApplyForm.tsx`) | `apply`, written to its own tab, **Applicants** (below) |
 
 The `partner` option adds optional fields: partner type, site type, number of sites, region and whether the site has
 CCTV.
@@ -80,18 +81,77 @@ Restart the dev server after changing `.env.local`. On the host, set the same va
 | M | Partner type | `partner` only: Robotics or AI team, Hotel or hospitality operator, Warehouse or logistics operator, Training centre or agency, Other |
 | N | Page | The page the form was sent from |
 
+## Applications (tab: Applicants)
+
+The `/operators` form sends `request_type: "apply"`. The script checks it with its own rules (roles, name, email,
+mobile, city, the English sample and consent are required) and appends it to the **Applicants** tab, which it creates
+with its header row on the first application. Contact requests are not affected.
+
+Settings at the top of the script:
+
+```javascript
+const APPLICANT_SHEET_NAME = 'Applicants';
+const APPLICANT_SPREADSHEET_ID = '';         // blank = a tab in this spreadsheet
+const APPLICANT_EMAIL = '';                  // blank = CONTACT_EMAIL
+const ENABLE_APPLICANT_NOTIFICATIONS = true;
+const ENABLE_APPLICANT_AUTO_REPLY = false;   // thanks email to the applicant; off at launch
+```
+
+**Who can see applications.** Google Sheets shares a whole spreadsheet, not a tab: anyone who can open the
+spreadsheet can read **Applicants**. Applications should be visible only to the Founder and the Operations Lead. If
+anyone else can open the contacts spreadsheet, create a separate spreadsheet, share it with those two only, share it
+with the account the script runs as, and put its ID (the long part of its URL) in `APPLICANT_SPREADSHEET_ID`. Delete
+rejected applicants' rows within 6 months, as the form and `/privacy` promise.
+
+| Column | Header | Notes |
+|---|---|---|
+| A | Timestamp | Asia/Manila |
+| B | Roles | One or more, comma-separated: Proving Ground and Operations Lead, Demonstrator, Student, Remote robot operator (later) |
+| C–F | Name, Email, Mobile, City | Required |
+| G | Current job | Optional |
+| H | Background | Comma-separated ticks |
+| I | Remote experience | Optional, 2–3 sentences |
+| J | English sample | Required, 4–6 sentences; score it by hand (0–3) |
+| K | Internet | Provider and speed, optional |
+| L | Internet backup | Yes / No |
+| M | Shifts | Day PH (Asia-Pacific hours) / Night PH (US hours) / Weekends |
+| N | Languages | Japanese / Korean / Mandarin / None of these |
+| O | Self-learning OK | Yes / No |
+| P | NBI clearance | Yes / No |
+| Q | Heard from | Free text |
+| R | Referred by | Free text |
+| S | Source | The page's `?src=` value (e.g. `axession.ai/operators?src=fb-bpo`), kept for the visit |
+| T | Consent | `Yes` (required) |
+| U | Page | `/operators` |
+| V | Status | Blank; for the hiring team |
+| W | Notes | Blank; for the hiring team |
+
+Text that starts with `=`, `+`, `-` or `@` (such as a `+63` mobile number) is stored with a leading apostrophe, so
+Sheets keeps it as text instead of reading it as a formula. The same applies to contact requests.
+
+There's no automatic scoring yet. If you want it, add a formula column to the right of **Notes**, so the script's
+columns stay as they are.
+
 ## Email notifications
 
 Each submission emails `CONTACT_EMAIL` with the subject "Partner request: <company>" or "Call request: <company>", a
 table of the filled-in fields and a one-click reply link. Set `ENABLE_CONTACT_NOTIFICATIONS = false` to turn them off.
 Apps Script's daily email quota applies.
 
+Each application emails `APPLICANT_EMAIL` (or `CONTACT_EMAIL`) with the subject "Application: <name> (<roles>)",
+every answer, and the English sample and remote experience as their own paragraphs. With
+`ENABLE_APPLICANT_AUTO_REPLY = true`, the applicant also gets a plain thanks email that says we review weekly and
+will contact them about the next step. A personal Gmail account can send about 100 emails a day from Apps Script; check volume before
+switching it on.
+
 ## Test it
 
 1. Run the site locally (`npx next dev -p 3001`) and send the homepage form.
 2. Open `/partners`, try both options; `partner` shows its extra fields.
 3. Each send shows the "Thanks…" message, adds a row to **Contacts v2** and sends an email.
-4. With `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` unset, the form shows a readable error rather than failing silently.
+4. Open `/operators?src=test`, apply with at least one role ticked: a row lands on **Applicants** with Source `test`,
+   and an email arrives. Contacts v2 gets no row.
+5. With `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` unset, the form shows a readable error rather than failing silently.
 
 ## Troubleshooting
 
@@ -110,4 +170,5 @@ used by any page. Delete them once no deployment depends on them.
 ## Data privacy
 
 Submissions live in the sheet owner's Google account and are handled under the Philippine Data Privacy Act, as stated
-on `/privacy`. Share the sheet only with people who need it.
+on `/privacy`. Share the sheet only with people who need it. Applications carry more personal data than contact
+requests; see "Who can see applications" above.

@@ -164,6 +164,18 @@ export function partnersGraph({ description, faqQuestions }: { description: stri
   ]);
 }
 
+/**
+ * /operators: page and breadcrumb only. No JobPosting on purpose: the page is a candidate pool, not a job opening,
+ * and job markup for a role that isn't open would mislead search.
+ */
+export function operatorsGraph({ description }: { description: string }) {
+  return graph([
+    organizationSchema(),
+    webPageSchema({ path: "/operators", name: "Join the Proving Ground at Axession", description }),
+    breadcrumbSchema("/operators", "Join the Proving Ground"),
+  ]);
+}
+
 /** /terms and /privacy. */
 export function legalGraph({ path, name, description }: { path: string; name: string; description: string }) {
   return graph([organizationSchema(), webPageSchema({ path, name, description }), breadcrumbSchema(path, name)]);

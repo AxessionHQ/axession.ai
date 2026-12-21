@@ -43,6 +43,7 @@ export function GET() {
     `- [Warehouses & logistics](${SITE_URL}/warehouses): partner sites and robotics teams in warehouse and logistics work`,
     `- [Hospitality](${SITE_URL}/hospitality): partner sites and robotics teams in hospitality work`,
     `- [For robotics and AI teams](${SITE_URL}/partners): capabilities, licensing, consent`,
+    `- [Join the Proving Ground](${SITE_URL}/operators): apply as a demonstrator, student or operations lead in Manila; remote robot operators later. A candidate pool, not a job opening today.`,
     `- [Privacy Policy](${SITE_URL}/privacy)`,
     `- [Terms of Use](${SITE_URL}/terms)`,
     "",

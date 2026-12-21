@@ -4,12 +4,13 @@ import { TAGLINE } from "@/content/site";
 
 /**
  * Footer. Night tone. One link list: the sector and partner
- * pages and the legal pages. LinkedIn is hidden for now. Server-rendered.
+ * pages, the application page (/operators) and the legal pages. LinkedIn is hidden for now. Server-rendered.
  */
 const links = [
   { label: "Warehouses & logistics", href: "/warehouses" },
   { label: "Hospitality", href: "/hospitality" },
   { label: "Partners", href: "/partners" },
+  { label: "Operators", href: "/operators" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
 ];
