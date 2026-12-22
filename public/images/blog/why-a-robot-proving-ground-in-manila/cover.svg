@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.07"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3bfbf"/>
+    </marker>
+  </defs>
+
+  <!-- wall and floor -->
+  <rect width="1600" height="900" fill="#f7f1e6"/>
+  <rect y="650" width="1600" height="250" fill="#efe5d4"/>
+
+  <!-- overhead camera on a boom -->
+  <g>
+    <path d="M900 0 V112" stroke="#6b6f73" stroke-width="8"/>
+    <rect x="864" y="108" width="72" height="52" rx="10" fill="#2a2f36"/>
+    <circle cx="900" cy="164" r="17" fill="#3fc7a8"/>
+    <circle cx="900" cy="164" r="7" fill="#1d6f62"/>
+  </g>
+
+  <!-- table -->
+  <path d="M150 652 V900 M1450 652 V900" stroke="#8d8577" stroke-width="26"/>
+  <polygon points="140,560 1460,560 1520,646 80,646" fill="#d8d0c0"/>
+  <rect x="80" y="646" width="1440" height="26" fill="#b7ad9b"/>
+
+  <!-- side cameras on small table-top stands -->
+  <g>
+    <ellipse cx="200" cy="604" rx="34" ry="7" fill="#2a2f36"/>
+    <path d="M200 340 V602" stroke="#6b6f73" stroke-width="8"/>
+    <rect x="156" y="296" width="92" height="56" rx="10" fill="#2a2f36"/>
+    <circle cx="250" cy="324" r="19" fill="#3fc7a8"/>
+    <circle cx="250" cy="324" r="8" fill="#1d6f62"/>
+    <circle cx="174" cy="310" r="5" fill="#ff7a1a"/>
+  </g>
+  <g>
+    <ellipse cx="1440" cy="604" rx="34" ry="7" fill="#2a2f36"/>
+    <path d="M1440 340 V602" stroke="#6b6f73" stroke-width="8"/>
+    <rect x="1396" y="296" width="92" height="56" rx="10" fill="#2a2f36"/>
+    <circle cx="1394" cy="324" r="19" fill="#3fc7a8"/>
+    <circle cx="1394" cy="324" r="8" fill="#1d6f62"/>
+    <circle cx="1470" cy="310" r="5" fill="#ff7a1a"/>
+  </g>
+
+  <!-- shadows -->
+  <ellipse cx="470" cy="604" rx="96" ry="13" fill="#000" opacity="0.07"/>
+  <ellipse cx="1000" cy="604" rx="96" ry="13" fill="#000" opacity="0.07"/>
+  <ellipse cx="333" cy="606" rx="80" ry="11" fill="#000" opacity="0.07"/>
+
+  <!-- towel stack -->
+  <g stroke="#d9d0bf" stroke-width="3">
+    <rect x="266" y="580" width="134" height="22" rx="8" fill="#ffffff"/>
+    <rect x="270" y="558" width="128" height="22" rx="8" fill="#f1ebe0"/>
+    <rect x="264" y="536" width="134" height="22" rx="8" fill="#ffffff"/>
+    <rect x="272" y="514" width="124" height="22" rx="8" fill="#f1ebe0"/>
+  </g>
+  <path d="M272 569 H394 M278 525 H392" stroke="#9fb7bb" stroke-width="5"/>
+
+  <!-- towel on the table, half folded -->
+  <polygon points="1050,612 1306,612 1320,642 1036,642" fill="#ffffff" stroke="#d9d0bf" stroke-width="3"/>
+  <path d="M1040 633 H1316" stroke="#9fb7bb" stroke-width="5"/>
+
+  <!-- copy motion: leader to follower -->
+  <path d="M640 292 Q815 205 985 288" stroke="#b3bfbf" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- an arm: base, shoulder, upper link, elbow, forearm, wrist, gripper -->
+  <g id="arm">
+    <rect x="422" y="546" width="96" height="58" rx="12" fill="#2a2f36"/>
+    <rect x="432" y="540" width="76" height="14" rx="7" fill="#4a525c"/>
+    <path d="M470 520 L560 350" stroke="#f08a3c" stroke-width="42" stroke-linecap="round"/>
+    <path d="M463 512 L551 346" stroke="#f6a868" stroke-width="10" stroke-linecap="round"/>
+    <path d="M560 350 L720 410" stroke="#f08a3c" stroke-width="36" stroke-linecap="round"/>
+    <path d="M562 340 L716 398" stroke="#f6a868" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="470" cy="520" r="30" fill="#2a2f36"/>
+    <circle cx="470" cy="520" r="13" fill="#4a525c"/>
+    <circle cx="560" cy="350" r="27" fill="#2a2f36"/>
+    <circle cx="560" cy="350" r="11" fill="#4a525c"/>
+    <path d="M720 410 L733 462" stroke="#2a2f36" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="720" cy="410" r="23" fill="#2a2f36"/>
+    <circle cx="720" cy="410" r="9" fill="#4a525c"/>
+    <path d="M722 468 L716 510 M746 466 L752 508" stroke="#2a2f36" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- follower arm: same arm, moved right -->
+  <use href="#arm" x="530"/>
+
+  <!-- lifted half of the towel, held by the follower's gripper -->
+  <polygon points="1050,612 1306,612 1268,512 1108,536" fill="#f3f6f5" stroke="#d9d0bf" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M1112 549 L1266 526" stroke="#9fb7bb" stroke-width="5"/>
+  <path d="M1252 468 L1246 512 M1276 466 L1282 510" stroke="#2a2f36" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- machine-vision brackets around the follower's work -->
+  <g stroke="#3fc7a8" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M960 352 V300 H1012"/>
+    <path d="M1278 300 H1330 V352"/>
+    <path d="M960 612 V664 H1012"/>
+    <path d="M1278 664 H1330 V612"/>
+  </g>
+
+  <!-- demonstrator's hands guiding the leader arm (hands only) -->
+  <g>
+    <path d="M420 900 L598 452" stroke="#23495a" stroke-width="74" stroke-linecap="round"/>
+    <path d="M574 470 L626 492" stroke="#ff7a1a" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="636" cy="402" rx="44" ry="38" fill="#e58a6f" transform="rotate(20 636 402)"/>
+    <path d="M610 380 Q640 362 668 384 M606 400 Q636 384 664 404" stroke="#c9684f" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M658 410 Q676 420 668 436" stroke="#e58a6f" stroke-width="18" stroke-linecap="round" fill="none"/>
+  </g>
+  <g>
+    <path d="M820 900 L762 556" stroke="#2f5f70" stroke-width="70" stroke-linecap="round"/>
+    <path d="M736 566 L790 556" stroke="#ff7a1a" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="752" cy="500" rx="36" ry="42" fill="#e58a6f" transform="rotate(-10 752 500)"/>
+    <path d="M728 488 Q752 474 774 488 M728 506 Q752 494 776 506" stroke="#c9684f" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- grain -->
+  <rect width="1600" height="900" fill="#7a6a55" filter="url(#grain)"/>
+</svg>
