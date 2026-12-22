@@ -3,13 +3,13 @@ title: "Why we're building a robot Proving Ground in Manila"
 slug: why-a-robot-proving-ground-in-manila
 description: "Hotels are short of people for the work guests never see. We're setting up a small room in Manila where skilled people teach robots that work, then test them."
 category: company
-published: 2026-12-29
+published: 2026-12-22
 author: "Axession"
 tags: [proving ground, hotel laundry, linen folding, robot testing, demonstrations]
 cover: /images/blog/why-a-robot-proving-ground-in-manila/cover.jpg
 coverAlt: "Two small robot arms on a table: a person's hands guide one while the other copies the motion and folds a towel, watched by three cameras"
 coverCaption: "Illustration: the first Proving Ground setup"
-draft: true
+draft: false
 ---
 
 Hotels are running short of people for the work guests never see: folding linen, sorting laundry, restocking. We're setting up a small Proving Ground in Manila, where people who already do this work teach robots to do it. We then test those robots, honestly and in the open, before they go anywhere near a real hotel.
