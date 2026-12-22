@@ -41,6 +41,9 @@ robots learn?" so any team can get in touch.
 | Sector and partner page copy | `content/warehouses.ts`, `content/hospitality.ts`, `content/partners.ts` |
 | Application page copy and form options (`/operators`) | `content/operators.ts` |
 | Answer pages (off; type and helpers kept) | `content/answers.ts` |
+| Blog posts (Markdown + frontmatter; how-to in `content/blog/README.md`) | `content/blog/*.md`; list copy, categories and page size in `content/blog-page.ts` |
+| Blog layouts (list page, card, cover/placeholder, category links, copy-link) | `components/blog/` |
+| Blog loader, build-time rule checks, Markdown rendering | `lib/blog.ts`; post body styles `.rc-prose` in `styles/index.css` |
 | Homepage sections | `components/homepage/` (one component per section) |
 | Sector page template (hero, examples, FAQ subset, contact) | `components/sectors/SectorPageLayout.tsx` |
 | Contact form and its reCAPTCHA gate | `components/homepage/ContactSection.tsx`, `ContactForm.tsx`, `RecaptchaGate.tsx` |
@@ -75,6 +78,17 @@ means updating each page's `faqQuestions` too.
   operator later), then the "we're early" note. A candidate pool, not a job opening: no pay amounts and no
   `JobPosting` markup. Linked from the footer ("Operators"); `?src=` tags the channel.
 - `/terms`, `/privacy`, `/error` and the 404 page are styled to the site.
+- `/blog`: post list (category links, the newest post as a wide card, then a 3/2/1-column grid). `/blog/category/<slug>`:
+  one category, same layout; only categories with posts get a page. `/blog/page/<n>` and
+  `/blog/category/<slug>/page/<n>`: numbered pages past `POSTS_PER_PAGE` (12). `/blog/[slug]`: one post (breadcrumb,
+  title, standfirst, byline, 16:9 cover, 680px text column with "On this page" beside it on desktop, CTA,
+  older/newer, related posts in the same category). `/blog/feed.xml`: RSS. Every post has exactly one category from
+  the fixed list; tags are keywords only (no pages). All blog pages use the light theme (`.rc-light` under a 72px
+  dark strip, as on `/operators`). Blog is linked from the footer only, not the header nav.
+  Posts are Markdown in `content/blog/`, prerendered; no CMS or database. Drafts (`draft: true`) and future-dated
+  posts are left out of production builds (shown in `next dev`). While no post is published, `/blog` is noindex and
+  absent from the sitemap, footer and llms.txt. `lib/blog.ts` fails the build if a post breaks a copy rule (banned
+  phrases, "AI" in title or `##`, description length, missing alt text, remote images).
 - `/[slug]` answer pages are off; `dynamicParams` stays off, so any slug 404s.
 - Retired paths (`/desk`, `/for-brokers`, `/for-carriers`, `/solution`, `/vision`) redirect permanently.
 
@@ -119,7 +133,7 @@ renamed; renaming is a follow-up.
 | `rc-paper` | `#f3ead9` | Light text on dark bands |
 
 Sections that switch to a light band (for example "Where we work") use the `--rc-on-light-*` variables, referenced as
-`rgb(var(--rc-on-light-*))`. A whole light page (`/operators`) instead wraps its content in `.rc-light`
+`rgb(var(--rc-on-light-*))`. A whole light page (`/operators`, `/blog`, `/blog/[slug]`) instead wraps its content in `.rc-light`
 (`styles/index.css`), which remaps the `rc-*` tokens to the light palette, so shared components (forms, buttons)
 turn light unchanged. The fixed header stays dark: put a 72px `bg-rc-cream` strip above the light content.
 
@@ -158,7 +172,7 @@ npx next lint
 ```
 
 QA bar for release: the type check, lint, a production build, Lighthouse mobile 90+ on performance, accessibility,
-best practices and SEO for `/`, `/warehouses`, `/hospitality`, `/partners` and `/operators`, and a text search of the built HTML
+best practices and SEO for `/`, `/warehouses`, `/hospitality`, `/partners`, `/operators`, `/blog` and one published post, and a text search of the built HTML
 for phrases that must not appear: `SOC 2`, `certified`, `Floor Truth`, `Plant Desk`, `training ground`, `3PL`,
 `detention`, `replace` (next to workers or staff), `largest`, `cheapest`, a `$` or `₱` followed by a digit outside a
 labelled sample, and `AI` inside `<h1>`, `<h2>` or `<title>`. Measure Lighthouse on a production build; `next dev`
@@ -207,7 +221,8 @@ Git, branch `main`, remote `https://github.com/AxessionHQ/axession.ai`.
   `opengraph-image.tsx` and `twitter-image.tsx` (copy an existing pair), or it shares without an image.
 - **Structured data:** each page renders one JSON-LD graph from `lib/schema.ts` (`homepageGraph`, `sectorGraph`,
   `partnersGraph`, `operatorsGraph`, `legalGraph`). FAQPage lists only the questions visible on that page; the homepage has no FAQ,
-  so it has no FAQPage. Capabilities appear as `Service` nodes with their status in the description, never with
+  so it has no FAQPage. Blog: `blogIndexGraph` and `blogCategoryGraph` (CollectionPage with an ItemList of posts) and
+  `blogPostGraph` (BlogPosting with `articleSection`, breadcrumb Home › Blog › Category › Post; no FAQPage). Capabilities appear as `Service` nodes with their status in the description, never with
   `offers`.
 - **FAQ answers** (`faq` in `content/home.ts`) are written to be quoted on their own: each names Axession and
   stands without context. Pages pick questions by exact text, so renaming a question means updating every

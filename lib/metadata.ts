@@ -14,6 +14,8 @@ export function pageMetadata({
   description,
   socialTitle,
   noIndex = false,
+  article,
+  feed = false,
 }: {
   /** Route path, e.g. "/" or "/warehouses". */
   path: string;
@@ -24,21 +26,32 @@ export function pageMetadata({
   /** Shorter headline for share cards. Defaults to `title`. */
   socialTitle?: string;
   noIndex?: boolean;
+  /** Blog posts: shares as an Open Graph article, with dates, author and tags. */
+  article?: { publishedTime: string; modifiedTime: string; authors: string[]; section?: string; tags: string[] };
+  /** Link the blog's RSS feed from this page's <head>. */
+  feed?: boolean;
 }): Metadata {
   const shareTitle = socialTitle ?? title;
+  const common = { locale: "en_PH", siteName: SITE_NAME, url: path, title: shareTitle, description };
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
-    robots: noIndex ? { index: false, follow: true } : undefined,
-    openGraph: {
-      type: "website",
-      locale: "en_PH",
-      siteName: SITE_NAME,
-      url: path,
-      title: shareTitle,
-      description,
+    alternates: {
+      canonical: path,
+      ...(feed ? { types: { "application/rss+xml": [{ url: "/blog/feed.xml", title: `${SITE_NAME} blog` }] } } : {}),
     },
+    robots: noIndex ? { index: false, follow: true } : undefined,
+    openGraph: article
+      ? {
+          ...common,
+          type: "article",
+          publishedTime: `${article.publishedTime}T00:00:00Z`,
+          modifiedTime: `${article.modifiedTime}T00:00:00Z`,
+          authors: article.authors,
+          ...(article.section ? { section: article.section } : {}),
+          tags: article.tags,
+        }
+      : { ...common, type: "website" },
     twitter: {
       card: "summary_large_image",
       title: shareTitle,

@@ -190,3 +190,118 @@
     transition: none;
   }
 }
+
+/* Blog post body (.rc-prose). Markdown from content/blog renders as plain HTML, so its elements are styled here with
+   the site's tokens rather than with utility classes. Readable measure, Libertinus headings, amber links. */
+.rc-prose {
+  color: rgb(var(--rc-body));
+  font-size: 18px;
+  line-height: 1.7;
+}
+.rc-prose > * + * {
+  margin-top: 1.25em;
+}
+.rc-prose h2 {
+  font-family: "Libertinus Math", serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  color: rgb(var(--rc-ink));
+  margin-top: 2.2em;
+  scroll-margin-top: 6rem;
+}
+.rc-prose h3 {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.35;
+  color: rgb(var(--rc-ink));
+  margin-top: 1.8em;
+  scroll-margin-top: 6rem;
+}
+.rc-prose h2 + *,
+.rc-prose h3 + * {
+  margin-top: 0.6em;
+}
+.rc-prose a {
+  color: rgb(var(--rc-amber-text));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rc-prose strong {
+  color: rgb(var(--rc-ink));
+  font-weight: 600;
+}
+.rc-prose ul,
+.rc-prose ol {
+  padding-left: 1.4em;
+}
+.rc-prose ul {
+  list-style: disc;
+}
+.rc-prose ol {
+  list-style: decimal;
+}
+.rc-prose li + li {
+  margin-top: 0.4em;
+}
+.rc-prose li::marker {
+  color: rgb(var(--rc-amber));
+}
+.rc-prose blockquote {
+  border-left: 2px solid rgb(var(--rc-amber));
+  padding-left: 1.1em;
+  color: rgb(var(--rc-ink));
+}
+.rc-prose code {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: rgb(var(--rc-card));
+  border: 1px solid rgb(var(--rc-rule));
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.rc-prose pre {
+  overflow-x: auto;
+  background: rgb(var(--rc-card));
+  border: 1px solid rgb(var(--rc-rule));
+  border-radius: 6px;
+  padding: 1em;
+}
+.rc-prose pre code {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.rc-prose figure figcaption,
+.rc-prose img + em {
+  display: block;
+  margin-top: 0.5em;
+  font-size: 14px;
+  color: rgb(var(--rc-muted));
+}
+.rc-prose img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--rc-rule));
+}
+.rc-prose hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--rc-rule));
+}
+.rc-prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.rc-prose th,
+.rc-prose td {
+  border: 1px solid rgb(var(--rc-rule));
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+.rc-prose th {
+  color: rgb(var(--rc-ink));
+  background: rgb(var(--rc-card));
+}

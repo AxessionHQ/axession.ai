@@ -1,5 +1,6 @@
 import { faq, horizons, pillars, sectors } from "@/content/home";
 import { licensing } from "@/content/partners";
+import { getPublishedPosts } from "@/lib/blog";
 import { COMPANY_STATEMENT, CANONICAL_DEFINITION, LAST_UPDATED, SHORT_DEFINITION, SITE_URL } from "@/content/site";
 
 // /llms.txt (llmstxt.org format): a plain-text brief for answer engines and AI assistants, built from the same
@@ -7,6 +8,7 @@ import { COMPANY_STATEMENT, CANONICAL_DEFINITION, LAST_UPDATED, SHORT_DEFINITION
 export const dynamic = "force-static";
 
 export function GET() {
+  const posts = getPublishedPosts();
   const lines = [
     "# Axession",
     "",
@@ -47,6 +49,15 @@ export function GET() {
     `- [Privacy Policy](${SITE_URL}/privacy)`,
     `- [Terms of Use](${SITE_URL}/terms)`,
     "",
+    // Published posts only; the section is left out until there is one.
+    ...(posts.length
+      ? [
+          "## Blog",
+          `- [All posts](${SITE_URL}/blog) (RSS: ${SITE_URL}/blog/feed.xml)`,
+          ...posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}) (${p.category.name}, ${p.published}): ${p.description}`),
+          "",
+        ]
+      : []),
     "## Contact",
     `- [Talk to us](${SITE_URL}/#contact)`,
     "",

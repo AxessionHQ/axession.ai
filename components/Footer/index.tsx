@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TAGLINE } from "@/content/site";
+import { getPublishedPosts } from "@/lib/blog";
 
 /**
  * Footer. Night tone. One link list: the sector and partner
- * pages, the application page (/operators) and the legal pages. LinkedIn is hidden for now. Server-rendered.
+ * pages, the application page (/operators), the blog (once a post is published) and the legal pages. LinkedIn is hidden for now. Server-rendered.
  */
 const links = [
   { label: "Warehouses & logistics", href: "/warehouses" },
   { label: "Hospitality", href: "/hospitality" },
   { label: "Partners", href: "/partners" },
   { label: "Operators", href: "/operators" },
+  { label: "Blog", href: "/blog", needsPosts: true },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
 ];
@@ -18,6 +20,7 @@ const links = [
 const linkClass = "inline-flex min-h-[44px] items-center text-sm text-rc-paper/75 transition-colors duration-300 hover:text-white";
 
 const Footer = () => {
+  const hasPosts = getPublishedPosts().length > 0;
   return (
     <footer className="rc-night bg-rc-night py-16 text-rc-paper md:py-20">
       <div className="mx-auto max-w-page px-gutter">
@@ -34,7 +37,7 @@ const Footer = () => {
 
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-8 gap-y-4">
-              {links.map((link) => (
+              {links.filter((link) => !link.needsPosts || hasPosts).map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>
                     {link.label}

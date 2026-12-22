@@ -6,6 +6,8 @@
  * carry their honest status in the description; no registered address until the Philippine entity is registered.
  */
 import { faq as allFaq, pillars, sectors } from "@/content/home";
+import { blogIndex, type BlogCategory } from "@/content/blog-page";
+import { ORG_AUTHOR, type BlogPost } from "@/lib/blog";
 import { SUPPORT_EMAIL } from "@/content/legal";
 import { CANONICAL_DEFINITION, LINKEDIN_URL, SHORT_DEFINITION, SITE_NAME, SITE_URL, TAGLINE } from "@/content/site";
 
@@ -65,7 +67,20 @@ export function websiteSchema() {
   };
 }
 
-function webPageSchema({ path, name, description, type = "WebPage" }: { path: string; name: string; description: string; type?: string }) {
+function webPageSchema({
+  path,
+  name,
+  description,
+  type = "WebPage",
+  imagePath = path,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  type?: string;
+  /** Route whose share image represents the page (numbered list pages use their first page's). */
+  imagePath?: string;
+}) {
   const url = absolute(path);
   return {
     "@type": type,
@@ -76,7 +91,7 @@ function webPageSchema({ path, name, description, type = "WebPage" }: { path: st
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
-    primaryImageOfPage: { "@type": "ImageObject", url: shareImage(path), width: 1200, height: 630 },
+    primaryImageOfPage: { "@type": "ImageObject", url: shareImage(imagePath), width: 1200, height: 630 },
     ...(path === "/" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
   };
 }
@@ -179,4 +194,105 @@ export function operatorsGraph({ description }: { description: string }) {
 /** /terms and /privacy. */
 export function legalGraph({ path, name, description }: { path: string; name: string; description: string }) {
   return graph([organizationSchema(), webPageSchema({ path, name, description }), breadcrumbSchema(path, name)]);
+}
+
+function blogBreadcrumb(path: string, trail: { name: string; path: string }[]) {
+  const items = [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, ...trail];
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${absolute(path)}#breadcrumb`,
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: absolute(item.path) })),
+  };
+}
+
+/** The list of posts on a list page, as an ItemList the CollectionPage points to. */
+function postList(path: string, posts: BlogPost[]) {
+  return {
+    "@type": "ItemList",
+    "@id": `${absolute(path)}#posts`,
+    itemListElement: posts.map((post, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`/blog/${post.slug}`) })),
+  };
+}
+
+/** /blog (and its numbered pages): the Blog node, the page, breadcrumb and the posts listed on it. */
+export function blogIndexGraph({ path = "/blog", posts }: { path?: string; posts: BlogPost[] }) {
+  const blogUrl = absolute("/blog");
+  return graph([
+    organizationSchema(),
+    {
+      ...webPageSchema({ path, name: blogIndex.heading, description: blogIndex.description, type: "CollectionPage", imagePath: "/blog" }),
+      mainEntity: { "@id": `${absolute(path)}#posts` },
+    },
+    path === "/blog" ? breadcrumbSchema("/blog", "Blog") : blogBreadcrumb(path, []),
+    {
+      "@type": "Blog",
+      "@id": `${blogUrl}#blog`,
+      url: blogUrl,
+      name: `${SITE_NAME} blog`,
+      description: blogIndex.description,
+      inLanguage: "en",
+      publisher: { "@id": ORG_ID },
+    },
+    postList(path, posts),
+  ]);
+}
+
+/** /blog/category/<slug> (and its numbered pages): a CollectionPage of the category's posts. */
+export function blogCategoryGraph({ path, category, posts }: { path: string; category: BlogCategory; posts: BlogPost[] }) {
+  const firstPage = `/blog/category/${category.slug}`;
+  return graph([
+    organizationSchema(),
+    {
+      ...webPageSchema({
+        path,
+        name: `${category.name}: ${SITE_NAME} blog`,
+        description: category.description,
+        type: "CollectionPage",
+        imagePath: firstPage,
+      }),
+      mainEntity: { "@id": `${absolute(path)}#posts` },
+    },
+    blogBreadcrumb(path, [{ name: category.name, path: firstPage }]),
+    postList(path, posts),
+  ]);
+}
+
+/**
+ * A blog post: BlogPosting (dates, author, publisher, image, section), its page and the breadcrumb
+ * Home › Blog › Category › Post.
+ */
+export function blogPostGraph({ post }: { post: BlogPost }) {
+  const path = `/blog/${post.slug}`;
+  const url = absolute(path);
+  const author =
+    post.author === ORG_AUTHOR ? { "@id": ORG_ID } : { "@type": "Person", name: post.author, worksFor: { "@id": ORG_ID } };
+  const images = [
+    ...(post.cover ? [{ "@type": "ImageObject", url: `${SITE_URL}${post.cover}`, caption: post.coverCaption ?? post.coverAlt }] : []),
+    { "@type": "ImageObject", url: shareImage(path), width: 1200, height: 630 },
+  ];
+  return graph([
+    organizationSchema(),
+    { ...webPageSchema({ path, name: post.title, description: post.description }), mainEntity: { "@id": `${url}#article` } },
+    blogBreadcrumb(path, [
+      { name: post.category.name, path: `/blog/category/${post.category.slug}` },
+      { name: post.title, path },
+    ]),
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      isPartOf: { "@id": `${absolute("/blog")}#blog` },
+      headline: post.title,
+      description: post.description,
+      articleSection: post.category.name,
+      datePublished: `${post.published}T00:00:00Z`,
+      dateModified: `${post.updated}T00:00:00Z`,
+      author,
+      publisher: { "@id": ORG_ID },
+      image: images,
+      inLanguage: "en",
+      wordCount: post.body.split(/\s+/).filter(Boolean).length,
+      ...(post.tags.length ? { keywords: post.tags.join(", ") } : {}),
+    },
+  ]);
 }
