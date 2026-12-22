@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.07"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- wall and floor -->
+  <rect width="1600" height="900" fill="#f7f1e6"/>
+  <rect y="650" width="1600" height="250" fill="#efe5d4"/>
+
+  <!-- scorecard on the wall: 10 tries, then 5 with unseen towels; empty, because the test hasn't run -->
+  <g>
+    <rect x="1222" y="122" width="250" height="330" rx="14" fill="#000" opacity="0.06"/>
+    <rect x="1216" y="114" width="250" height="330" rx="14" fill="#c8955f"/>
+    <rect x="1236" y="146" width="210" height="282" rx="4" fill="#fffdf8"/>
+    <rect x="1301" y="100" width="80" height="32" rx="8" fill="#2a2f36"/>
+    <rect x="1258" y="178" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 186 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="203" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 211 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="228" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 236 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="253" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 261 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="278" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 286 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="303" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 311 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="328" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 336 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="353" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 361 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="378" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 386 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1258" y="403" width="15" height="15" rx="3" fill="none" stroke="#9aa3a3" stroke-width="3"/><path d="M1284 411 H1338" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1360" y="178" width="15" height="15" rx="3" fill="none" stroke="#f08a3c" stroke-width="3"/><path d="M1386 186 H1430" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1360" y="203" width="15" height="15" rx="3" fill="none" stroke="#f08a3c" stroke-width="3"/><path d="M1386 211 H1430" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1360" y="228" width="15" height="15" rx="3" fill="none" stroke="#f08a3c" stroke-width="3"/><path d="M1386 236 H1430" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1360" y="253" width="15" height="15" rx="3" fill="none" stroke="#f08a3c" stroke-width="3"/><path d="M1386 261 H1430" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1360" y="278" width="15" height="15" rx="3" fill="none" stroke="#f08a3c" stroke-width="3"/><path d="M1386 286 H1430" stroke="#e2d8c6" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- overhead camera on a boom -->
+  <path d="M1010 0 V112" stroke="#6b6f73" stroke-width="8"/>
+  <rect x="974" y="108" width="72" height="52" rx="10" fill="#2a2f36"/>
+  <circle cx="1010" cy="164" r="17" fill="#3fc7a8"/>
+  <circle cx="1010" cy="164" r="7" fill="#1d6f62"/>
+
+  <!-- table with a dark cover -->
+  <path d="M150 652 V900 M1450 652 V900" stroke="#8d8577" stroke-width="26"/>
+  <polygon points="140,560 1460,560 1520,646 80,646" fill="#d8d0c0"/>
+  <rect x="80" y="646" width="1440" height="26" fill="#b7ad9b"/>
+  <polygon points="300,570 1320,570 1370,642 250,642" fill="#3b4148"/>
+
+  <!-- side camera on a table stand -->
+  <ellipse cx="190" cy="604" rx="34" ry="7" fill="#2a2f36"/>
+  <path d="M190 340 V602" stroke="#6b6f73" stroke-width="8"/>
+  <rect x="146" y="296" width="92" height="56" rx="10" fill="#2a2f36"/>
+  <circle cx="240" cy="324" r="19" fill="#3fc7a8"/>
+  <circle cx="240" cy="324" r="8" fill="#1d6f62"/>
+  <circle cx="164" cy="310" r="5" fill="#ff7a1a"/>
+
+  <!-- shadows -->
+  <ellipse cx="600" cy="634" rx="104" ry="12" fill="#000" opacity="0.18"/>
+  <ellipse cx="392" cy="628" rx="78" ry="9" fill="#000" opacity="0.18"/>
+  <ellipse cx="1262" cy="628" rx="40" ry="7" fill="#000" opacity="0.18"/>
+
+  <!-- towels in mixed colours -->
+  <g stroke="#2a2f36" stroke-opacity="0.12" stroke-width="3">
+    <rect x="330" y="600" width="128" height="22" rx="8" fill="#ffffff"/>
+    <rect x="334" y="578" width="122" height="22" rx="8" fill="#e8b4a0"/>
+    <rect x="328" y="556" width="128" height="22" rx="8" fill="#a9c7d6"/>
+    <rect x="336" y="534" width="118" height="22" rx="8" fill="#f1ebe0"/>
+  </g>
+
+  <!-- taped start marks -->
+  <path d="M846 600 V586 M846 600 H862 M1196 600 V586 M1196 600 H1180 M836 652 V638 M836 652 H852 M1212 652 V638 M1212 652 H1196" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- towel, flat half -->
+  <polygon points="872,608 1170,608 1186,644 856,644" fill="#ffffff"/>
+  <path d="M862 635 H1180" stroke="#9fb7bb" stroke-width="5"/>
+
+  <!-- stopwatch: 45 seconds a try -->
+  <g>
+    <rect x="1254" y="548" width="16" height="12" rx="3" fill="#2a2f36"/>
+    <circle cx="1262" cy="592" r="32" fill="#fffdf8" stroke="#2a2f36" stroke-width="6"/>
+    <path d="M1262 592 L1262 570" stroke="#2a2f36" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1262 592 L1278 602" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="1262" cy="592" r="4" fill="#2a2f36"/>
+  </g>
+
+  <!-- the arm -->
+  <g>
+    <rect x="545" y="576" width="110" height="60" rx="12" fill="#2a2f36"/>
+    <rect x="557" y="568" width="86" height="16" rx="8" fill="#4a525c"/>
+    <path d="M600 548 L700 362" stroke="#f08a3c" stroke-width="46" stroke-linecap="round"/>
+    <path d="M592 540 L690 358" stroke="#f6a868" stroke-width="11" stroke-linecap="round"/>
+    <path d="M700 362 L900 432" stroke="#f08a3c" stroke-width="40" stroke-linecap="round"/>
+    <path d="M702 351 L896 419" stroke="#f6a868" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="600" cy="548" r="33" fill="#2a2f36"/>
+    <circle cx="600" cy="548" r="14" fill="#4a525c"/>
+    <circle cx="700" cy="362" r="30" fill="#2a2f36"/>
+    <circle cx="700" cy="362" r="12" fill="#4a525c"/>
+    <path d="M900 432 L916 494" stroke="#2a2f36" stroke-width="32" stroke-linecap="round"/>
+    <circle cx="900" cy="432" r="25" fill="#2a2f36"/>
+    <circle cx="900" cy="432" r="10" fill="#4a525c"/>
+    <!-- wrist camera -->
+    <rect x="852" y="446" width="36" height="26" rx="6" fill="#2a2f36"/>
+    <circle cx="870" cy="476" r="8" fill="#3fc7a8"/>
+  </g>
+
+  <!-- towel, lifted half, held by the gripper -->
+  <polygon points="872,608 1170,608 1132,552 918,538" fill="#f3f6f5" stroke="#d9d0bf" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M924 551 L1128 562" stroke="#9fb7bb" stroke-width="5"/>
+  <path d="M904 500 L898 544 M930 498 L938 542" stroke="#2a2f36" stroke-width="13" stroke-linecap="round"/>
+
+  <!-- machine-vision brackets around the task -->
+  <g stroke="#3fc7a8" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M818 540 V494 H864"/>
+    <path d="M1186 494 H1232 V540"/>
+    <path d="M818 632 V678 H864"/>
+    <path d="M1186 678 H1232 V632"/>
+  </g>
+
+  <rect width="1600" height="900" fill="#7a6a55" filter="url(#grain)"/>
+</svg>

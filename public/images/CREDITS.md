@@ -11,4 +11,5 @@
 | `public/images/why/why-same-scene.png` | Not used (its section item was replaced) | Drawn for Axession | Ours | Delete if no longer needed. |
 | `public/videos/4284182-sd_426_240_25fps.mp4` | Not used | **To confirm** | **To confirm** | Delete if no longer needed. |
 | `public/images/blog/why-a-robot-proving-ground-in-manila/cover.jpg` | Cover of the blog post "Why we're building a robot Proving Ground in Manila" | Drawn for Axession as SVG (`cover.svg` alongside) and rendered to 1600×900 JPG | Ours | No third-party assets, stock or image model. Hands only; no identifiable person. |
+| `public/images/blog/can-a-low-cost-robot-arm-fold-a-towel/cover.jpg` | Cover of the blog post "Can a low-cost robot arm learn to fold a towel?" | Drawn for Axession as SVG (`cover.svg` alongside) and rendered to 1600×900 JPG | Ours | No third-party assets, stock or image model. The scorecard is empty on purpose (no results yet). |
 | `public/images/logo/*` | Logo and wordmark | Made for Axession | Ours | — |
