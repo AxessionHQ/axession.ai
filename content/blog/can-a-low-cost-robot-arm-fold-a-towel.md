@@ -3,7 +3,7 @@ title: "Can a low-cost robot arm learn to fold a towel?"
 slug: can-a-low-cost-robot-arm-fold-a-towel
 description: "Our first Proving Ground test: about 50 demonstrations, an open model and a hand towel. The setup, how we score it, and the pass mark we set before starting."
 category: capture-and-data
-published: 2026-12-25
+published: 2027-01-07
 author: "Axession"
 tags: [proving ground, towel folding, SO-101, SmolVLA, robot testing]
 cover: /images/blog/can-a-low-cost-robot-arm-fold-a-towel/cover.jpg
